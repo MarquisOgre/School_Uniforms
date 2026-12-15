@@ -245,7 +245,6 @@ function Schools() {
   const [faviconUrl, setFaviconUrl] = useState('')
   const [logoWidth, setLogoWidth] = useState('240')
   const [logoHeight, setLogoHeight] = useState('64')
-  const [lastEditedLogoDimension, setLastEditedLogoDimension] = useState<'width' | 'height'>('width')
   const [editingSchoolId, setEditingSchoolId] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -359,7 +358,7 @@ function Schools() {
           <label className="schools-form-field">
             <span>Logo Width (px)</span>
             <input type="text" inputMode="numeric" value={logoWidth}
-              onChange={(event) => { setLogoWidth(event.target.value.replace(/[^0-9]/g, '')); setLastEditedLogoDimension('width') }}
+              onChange={(event) => { setLogoWidth(event.target.value.replace(/[^0-9]/g, '')) }}
               onBlur={() => {
                 const width = Math.min(600, Math.max(75, Number(logoWidth) || 240))
                 setLogoWidth(String(width))
@@ -371,7 +370,7 @@ function Schools() {
           <label className="schools-form-field">
             <span>Logo Height (px)</span>
             <input type="text" inputMode="numeric" value={logoHeight}
-              onChange={(event) => { setLogoHeight(event.target.value.replace(/[^0-9]/g, '')); setLastEditedLogoDimension('height') }}
+              onChange={(event) => { setLogoHeight(event.target.value.replace(/[^0-9]/g, '')) }}
               onBlur={() => {
                 const height = Math.min(160, Math.max(20, Number(logoHeight) || 64))
                 setLogoHeight(String(height))
