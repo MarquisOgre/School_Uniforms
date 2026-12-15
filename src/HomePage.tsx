@@ -20,7 +20,7 @@ import { supabase } from './lib/supabase'
 import { applySiteFavicon, DEFAULT_LOGO_URL, loadSiteBranding } from './lib/branding'
 
 export type BranchOption = { id: string; name: string }
-export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null; is_default: boolean }
+export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null; logo_width_px: number | null; logo_height_px: number | null; is_default: boolean }
 
 export const DEFAULT_HOME: any = {
   sections: {
@@ -136,7 +136,7 @@ export const DEFAULT_HOME: any = {
   },
 }
 
-function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin: () => void; schools: SchoolOption[]; selectedSchool: string; onSchoolChange: (id: string) => void }) {
+function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; schools: SchoolOption[]; selectedSchool: string }) {
   const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO_URL)
   const activeSchool = schools.find((school) => school.id === selectedSchool)
   const schoolLogo = activeSchool?.logo_url || logoUrl
@@ -227,7 +227,7 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
       <header className="store-header exact-header">
         <div className="store-header-inner">
           <button className="brand-button" onClick={() => go('home')} aria-label="Go to home">
-            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School Uniforms"} />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School Uniforms"} style={{ width: activeSchool?.logo_width_px ? `${activeSchool.logo_width_px}px` : undefined, height: activeSchool?.logo_height_px ? `${activeSchool.logo_height_px}px` : undefined, maxHeight: 'none', objectFit: 'contain' }} />
           </button>
           <nav className={menu ? 'nav-open' : ''}>
             <a className="active" onClick={() => go('home')}>
@@ -238,14 +238,6 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
             <a onClick={() => go('contact')}>Contact</a>
           </nav>
           <div className="exact-header-icons">
-            <label className="school-selector-home" aria-label="Select your school">
-              <Building2 size={16} />
-              <select value={selectedSchool} onChange={(event) => onSchoolChange(event.target.value)} disabled={!schools.length}>
-                {!schools.length && <option value="">No schools available</option>}
-                {schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}
-              </select>
-              <ChevronDown size={15} />
-            </label>
             <button className="header-login-button" onClick={onLogin}>
               Parent Login <ArrowRight size={15} />
             </button>
@@ -481,7 +473,7 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
       {home.sections?.footer !== false && (
         <footer className="store-footer exact-footer">
           <div className="footer-brand">
-            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} style={{ width: activeSchool?.logo_width_px ? `${activeSchool.logo_width_px}px` : undefined, height: activeSchool?.logo_height_px ? `${activeSchool.logo_height_px}px` : undefined, maxHeight: 'none', objectFit: 'contain' }} />
             <p>{home.footer.tagline}</p>
           </div>
           <div className="footer-nav">
@@ -938,7 +930,7 @@ export default function HomePage({
     let cancelled = false
     async function loadSchools() {
       if (!supabase) return
-      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url,favicon_url,is_default').eq('status','active').order('name')
+      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url,favicon_url,logo_width_px,logo_height_px,is_default').eq('status','active').order('name')
       if (cancelled || error) return
       const list = (data || []) as SchoolOption[]
       setSchools(list)
@@ -1056,7 +1048,7 @@ export default function HomePage({
   }
   return (
     <>
-      <Landing onLogin={() => setShowLogin(true)} schools={schools} selectedSchool={selectedSchool} onSchoolChange={changeSchool} />
+      <Landing onLogin={() => setShowLogin(true)} schools={schools} selectedSchool={selectedSchool} />
       {showLogin && (
         <div className="login-overlay">
           <section className="login-card login-card-large">
@@ -1064,7 +1056,7 @@ export default function HomePage({
               <X size={20} />
             </button>
             <div className="brand-mark">
-              <img className="login-logo-image" src={schools.find((school) => school.id === selectedSchool)?.logo_url || DEFAULT_LOGO_URL} alt={schools.find((school) => school.id === selectedSchool)?.name || "Selected school"} />
+              <img className="login-logo-image" src={schools.find((school) => school.id === selectedSchool)?.logo_url || DEFAULT_LOGO_URL} alt={schools.find((school) => school.id === selectedSchool)?.name || "Selected school"} style={{ width: schools.find((school) => school.id === selectedSchool)?.logo_width_px ? `${schools.find((school) => school.id === selectedSchool)?.logo_width_px}px` : undefined, height: schools.find((school) => school.id === selectedSchool)?.logo_height_px ? `${schools.find((school) => school.id === selectedSchool)?.logo_height_px}px` : undefined, maxHeight: 'none', objectFit: 'contain' }} />
             </div>
             <p className="eyebrow">SECURE SCHOOL PORTAL</p>
             {/* <h1>Welcome back</h1> */}
