@@ -1099,6 +1099,7 @@ function Products({
   const [rows, setRows] = useState<any[]>([])
   const [categories, setCategories] = useState<any[]>([])
   const [branches, setBranches] = useState<any[]>([])
+  const [branchScope, setBranchScope] = useState<{ school: string; branch: string } | null>(null)
   const [editing, setEditing] = useState<any>(null)
   const [variants, setVariants] = useState<any[]>([])
   const [variantsLoading, setVariantsLoading] = useState(false)
@@ -1121,12 +1122,13 @@ function Products({
       setLoading(false)
       return
     }
-    const [bp, c, branchResult] = await Promise.all([
+    const [bp, c, branchResult, selectedBranchResult] = await Promise.all([
       dbFrom('branch_products')
         .select('product_id,branch_price,is_visible,sort_order')
         .eq('branch_id', branchId),
       dbFrom('product_categories').select('*').eq('status', 'active').order('name'),
-      dbFrom('branches').select('id,name,code,status').order('name'),
+      dbFrom('branches').select('id,name,code,status,school_id').order('name'),
+      dbFrom('branches').select('id,name,school_id').eq('id', branchId).maybeSingle(),
     ])
     if (bp.error || c.error || branchResult.error) {
       setRows([])
@@ -1157,6 +1159,13 @@ function Products({
     )
     setCategories(c.data ?? [])
     setBranches(branchResult.data ?? [])
+    const selectedBranch = selectedBranchResult.data
+    if (selectedBranch?.school_id) {
+      const schoolResult = await dbFrom('schools').select('name').eq('id', selectedBranch.school_id).maybeSingle()
+      setBranchScope({ school: schoolResult.data?.name || 'Unknown school', branch: selectedBranch.name })
+    } else {
+      setBranchScope(selectedBranch ? { school: 'School not assigned', branch: selectedBranch.name } : null)
+    }
     setError(p.error?.message || '')
     setLoading(false)
   }
@@ -2078,6 +2087,7 @@ function Products({
               <div className="workspace-table">
                 <div className="workspace-row product-row product-table-header" role="row">
                   <strong>Product</strong>
+                  <span>School / Branch</span>
                   <span>Category</span>
                   <span>Gender</span>
                   <span>Base Price</span>
@@ -2101,6 +2111,10 @@ function Products({
                           </span>
                         ) : null}
                       </strong>
+                      <span className="admin-school-branch-cell">
+                        <strong>{branchScope?.school || '—'}</strong>
+                        <small>{branchScope?.branch || 'Branch not selected'}</small>
+                      </span>
                       <span>
                         {categories.find((c) => c.id === product.category_id)?.name ||
                           'Uncategorized'}
@@ -3576,6 +3590,7 @@ function Packages({
   branchId?: string | null
 }) {
   const [rows, setRows] = useState<any[]>([]),
+    [schoolBranchLabel, setSchoolBranchLabel] = useState(''),
     [products, setProducts] = useState<any[]>([]),
     [categories, setCategories] = useState<any[]>([]),
     [items, setItems] = useState<any[]>([]),
@@ -3594,7 +3609,7 @@ function Packages({
       setLoading(false)
       return
     }
-    const [p, x, pi, c] = await Promise.all([
+    const [p, x, pi, c, branchResult] = await Promise.all([
       dbFrom('uniform_packages').select('*').eq('branch_id', branchId).order('name'),
       dbFrom('products')
         .select('id,name,gender,base_price,category_id')
@@ -3603,6 +3618,7 @@ function Packages({
         .order('name'),
       dbFrom('package_items').select('package_id,product_id,quantity').order('created_at'),
       dbFrom('product_categories').select('id,name').eq('status', 'active').order('name'),
+      dbFrom('branches').select('id,name,school_id').eq('id', branchId).maybeSingle(),
     ])
 
     const productMap = Object.fromEntries(
@@ -3635,7 +3651,13 @@ function Packages({
     )
     setProducts(x.data ?? [])
     setCategories(c.data ?? [])
-    setError(p.error?.message || x.error?.message || pi.error?.message || c.error?.message || '')
+    if (branchResult.data?.school_id) {
+      const schoolResult = await dbFrom('schools').select('name').eq('id', branchResult.data.school_id).maybeSingle()
+      setSchoolBranchLabel(`${schoolResult.data?.name || 'Unknown school'} · ${branchResult.data.name}`)
+    } else {
+      setSchoolBranchLabel(branchResult.data ? `School not assigned · ${branchResult.data.name}` : 'Branch not selected')
+    }
+    setError(p.error?.message || x.error?.message || pi.error?.message || c.error?.message || branchResult.error?.message || '')
     setLoading(false)
   }
   const downloadPackageTemplate = () => {
@@ -4205,6 +4227,7 @@ function Packages({
               <div className="workspace-table">
                 <div className="workspace-row package-row admin-table-header">
                   <strong>Package</strong>
+                  <span>School / Branch</span>
                   <span>Gender</span>
                   <span>Base Price</span>
                   <span>Categories</span>
@@ -4214,6 +4237,7 @@ function Packages({
                 {rows.map((x) => (
                   <div className="workspace-row package-row" key={x.id}>
                     <strong>{x.name}</strong>
+                    <span className="admin-school-branch-cell">{schoolBranchLabel || '—'}</span>
                     <span>{formatGender(x.gender)}</span>
                     <span>₹{Number(x.base_price || 0).toLocaleString('en-IN')}</span>
                     <span>
