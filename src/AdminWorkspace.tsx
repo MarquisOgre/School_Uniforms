@@ -4396,11 +4396,11 @@ function Packages({
           />
           <div className="workspace-form-row workspace-form-row-image-status">
             <label className="workspace-field">
-              <span>Package Image</span>
+              <span>Package Cover Image</span>
               <ImagePicker
                 value={editing.image_url || ''}
                 folder="packages"
-                alt="Selected package"
+                alt="Selected package cover"
                 onChange={(v) => setEditing({ ...editing, image_url: v })}
               />
             </label>
@@ -4410,6 +4410,14 @@ function Packages({
               options={['active', 'inactive', 'suspended']}
               onChange={(v) => setEditing({ ...editing, status: v })}
             />
+            <label className="workspace-field">
+              <span>Package Image Gallery</span>
+              <GalleryPicker
+                value={Array.isArray(editing.image_gallery) ? editing.image_gallery : []}
+                folder="packages"
+                onChange={(v) => setEditing({ ...editing, image_gallery: v })}
+              />
+            </label>
           </div>
           {editing.id && (
             <>
