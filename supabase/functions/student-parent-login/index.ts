@@ -18,9 +18,10 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
-    const { branch_id, login_id, password } = await req.json();
+    const { school_id, branch_id, login_id, password } = await req.json();
 
     if (
+      typeof school_id !== "string" ||
       typeof branch_id !== "string" ||
       typeof login_id !== "string" ||
       typeof password !== "string" ||
@@ -70,8 +71,9 @@ Deno.serve(async (req) => {
 
     const { data: branch } = await admin
       .from("branches")
-      .select("id")
+      .select("id,school_id")
       .eq("id", branch_id)
+      .eq("school_id", school_id)
       .eq("status", "active")
       .maybeSingle();
 
