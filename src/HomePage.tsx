@@ -19,7 +19,7 @@ import {
 import { supabase } from './lib/supabase'
 import { applySiteFavicon, DEFAULT_LOGO_URL, loadSiteBranding } from './lib/branding'
 
-export type BranchOption = { id: string; name: string }
+export type BranchOption = { id: string; name: string; school_id: string }
 export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null; logo_width_px: number | null; logo_height_px: number | null; is_default: boolean }
 
 export const DEFAULT_HOME: any = {
@@ -897,8 +897,8 @@ function Step({ n, title, text }: { n: string; title: string; text: string }) {
 }
 
 const DEMO_LOGINS = [
-  { branch: 'CBSE Branch', id: 'BHUPESHKUMAR', password: 'Qwerty@123', type: 'Customer' },
-  { branch: 'KUKATPALLY', id: 'PRASHANTH', password: 'Qwerty@123', type: 'Customer' },
+  { id: 'BHUPESHKUMAR', password: 'Qwerty@123', type: 'Customer' },
+  { id: 'PRASHANTH', password: 'Qwerty@123', type: 'Customer' },
 ]
 
 const ADMIN_DEMO = {
@@ -963,7 +963,7 @@ export default function HomePage({
   }, [])
 
   useEffect(() => {
-    if (!showLogin || !selectedSchool || branches.length) return
+    if (!showLogin || branches.length) return
     let cancelled = false
     async function load() {
       const client = supabase
@@ -974,16 +974,18 @@ export default function HomePage({
       setLoadingBranches(true)
       const { data, error } = await client
         .from('branches')
-        .select('id,name')
+        .select('id,name,school_id')
         .eq('status', 'active')
-        .eq('school_id', selectedSchool)
         .order('name')
       if (cancelled) return
       if (error) setError('Unable to load branches: ' + error.message)
       else {
         const list = data ?? []
         setBranches(list)
-        if (list.length === 1) setBranch(list[0].id)
+        if (list.length === 1) {
+          setBranch(list[0].id)
+          setSelectedSchool(list[0].school_id)
+        }
       }
       setLoadingBranches(false)
     }
@@ -991,14 +993,22 @@ export default function HomePage({
     return () => {
       cancelled = true
     }
-  }, [showLogin, branches.length, selectedSchool])
+  }, [showLogin, branches.length])
   async function login() {
     const client = supabase
     if (!client || !branch || !parentId.trim() || !password || loggingIn) return
     setLoggingIn(true)
     setError('')
+    const selectedBranch = branches.find((item) => item.id === branch)
+    if (!selectedBranch) {
+      setError('Please select an active branch.')
+      setLoggingIn(false)
+      return
+    }
+    const activeSchoolId = selectedBranch.school_id
+    const activeSchool = schools.find((school) => school.id === activeSchoolId)
     const { data, error } = await client.functions.invoke('student-parent-login', {
-      body: { school_id: selectedSchool, branch_id: branch, login_id: parentId.trim(), password },
+      body: { school_id: activeSchoolId, branch_id: branch, login_id: parentId.trim(), password },
     })
     if (error || !data?.session) {
       setError(data?.error ?? 'Invalid branch, Parent ID, or password.')
@@ -1022,9 +1032,9 @@ export default function HomePage({
         branch,
         parentId: parentId.trim(),
         branchName,
-        schoolId: selectedSchool,
-        schoolName: schools.find((school) => school.id === selectedSchool)?.name || '',
-        schoolLogo: schools.find((school) => school.id === selectedSchool)?.logo_url || '',
+        schoolId: activeSchoolId,
+        schoolName: activeSchool?.name || '',
+        schoolLogo: activeSchool?.logo_url || '',
         customerPage: 'dashboard',
       }),
     )
@@ -1057,7 +1067,11 @@ export default function HomePage({
                   <select
                     value={branch}
                     disabled={loadingBranches}
-                    onChange={(e) => setBranch(e.target.value)}
+                    onChange={(e) => {
+                      const nextBranch = branches.find((item) => item.id === e.target.value)
+                      setBranch(e.target.value)
+                      if (nextBranch) setSelectedSchool(nextBranch.school_id)
+                    }}
                   >
                     <option value="">
                       {loadingBranches
@@ -1068,7 +1082,7 @@ export default function HomePage({
                     </option>
                     {branches.map((x) => (
                       <option key={x.id} value={x.id}>
-                        {x.name}
+                        {x.name} — {schools.find((school) => school.id === x.school_id)?.name || 'School'}
                       </option>
                     ))}
                   </select>
@@ -1123,39 +1137,19 @@ export default function HomePage({
             </button>
 
             <div className="demo-credentials">
-              <div className="demo-credentials-title">DEMO USERS</div>
-              <div className="demo-credentials-grid">
+              <div className="demo-credentials-title">DEMO USERS — USE EITHER ACCOUNT WITH ANY BRANCH</div>
+              <div className="demo-credentials-grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
                 {DEMO_LOGINS.map((demo) => (
                   <button
                     type="button"
                     className="demo-credential-row"
                     key={demo.id}
                     onClick={() => {
-                      const normalizeBranch = (value: string) =>
-                        value
-                          .toLowerCase()
-                          .replace(/\s+branch$/i, '')
-                          .replace(/\s+/g, ' ')
-                          .trim()
-                      const selected = branches.find(
-                        (x) => normalizeBranch(x.name) === normalizeBranch(demo.branch),
-                      )
-                      if (selected) {
-                        setBranch(selected.id)
-                        setError('')
-                      } else {
-                        setError(
-                          `Branch "${demo.branch}" is not available in the active branch list.`,
-                        )
-                      }
                       setParentId(demo.id)
                       setPassword(demo.password)
+                      setError('')
                     }}
                   >
-                    <span>
-                      <small>Branch</small>
-                      <strong>{demo.branch}</strong>
-                    </span>
                     <span>
                       <small>Parent ID</small>
                       <strong>{demo.id}</strong>
