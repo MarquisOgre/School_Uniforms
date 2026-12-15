@@ -39,6 +39,8 @@ export function GlobalHeader({
   const [logo, setLogo] = useState(() => localStorage.getItem('school_uniform_selected_school_logo') || DEFAULT_LOGO_URL)
   useEffect(() => {
     const savedFavicon = localStorage.getItem('school_uniform_selected_school_favicon')
+    const savedSchoolName = localStorage.getItem('school_uniform_selected_school_name')
+    if (savedSchoolName) document.title = savedSchoolName
     if (savedFavicon) applySiteFavicon(savedFavicon)
     const load = () => {
       void loadSiteBranding().then((branding) => {
@@ -55,6 +57,10 @@ export function GlobalHeader({
     const onSchoolChange = (event: Event) => {
       const school = (event as CustomEvent<{ logo_url?: string; favicon_url?: string }>).detail
       setLogo(school?.logo_url || DEFAULT_LOGO_URL)
+      if (school?.name) {
+        localStorage.setItem('school_uniform_selected_school_name', school.name)
+        document.title = school.name
+      }
       if (school?.favicon_url) applySiteFavicon(school.favicon_url)
       else void loadSiteBranding().then((branding) => applySiteFavicon(branding.faviconUrl))
     }
