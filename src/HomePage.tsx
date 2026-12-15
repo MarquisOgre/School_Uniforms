@@ -934,12 +934,9 @@ export default function HomePage({
       if (cancelled || error) return
       const list = (data || []) as SchoolOption[]
       setSchools(list)
-      // Keep a visitor's choice only for the current browser tab session.
-      // On a fresh visit, always use the administrator-configured default school.
-      const sessionSaved = sessionStorage.getItem('school_uniform_session_school')
-      const next = list.some((school) => school.id === sessionSaved)
-        ? sessionSaved!
-        : list.find((school) => school.is_default)?.id || list[0]?.id || ''
+      // The administrator-configured default school is authoritative on every fresh visit.
+      // Do not let a previously selected school in this browser override the current default.
+      const next = list.find((school) => school.is_default)?.id || list[0]?.id || ''
       setSelectedSchool(next)
       if (next) {
         sessionStorage.setItem('school_uniform_session_school', next)
