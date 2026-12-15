@@ -245,6 +245,7 @@ function Schools() {
   const [faviconUrl, setFaviconUrl] = useState('')
   const [logoWidth, setLogoWidth] = useState('240')
   const [logoHeight, setLogoHeight] = useState('64')
+  const [lastEditedLogoDimension, setLastEditedLogoDimension] = useState<'width' | 'height'>('width')
   const [editingSchoolId, setEditingSchoolId] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -357,33 +358,27 @@ function Schools() {
           </label>
           <label className="schools-form-field">
             <span>Logo Width (px)</span>
-            <input
-              type="number"
-              min="75"
-              max="600"
-              value={logoWidth}
-              onChange={(event) => {
-                const width = Math.min(600, Math.max(75, Number(event.target.value) || 75))
+            <input type="text" inputMode="numeric" value={logoWidth}
+              onChange={(event) => { setLogoWidth(event.target.value.replace(/[^0-9]/g, '')); setLastEditedLogoDimension('width') }}
+              onBlur={() => {
+                const width = Math.min(600, Math.max(75, Number(logoWidth) || 240))
                 setLogoWidth(String(width))
                 setLogoHeight(String(Math.round(width * 64 / 240)))
               }}
             />
-            <small>Width and height stay linked to the standard 240:64 logo proportion.</small>
+            <small>Enter width; height updates proportionally when you leave the field.</small>
           </label>
           <label className="schools-form-field">
             <span>Logo Height (px)</span>
-            <input
-              type="number"
-              min="20"
-              max="160"
-              value={logoHeight}
-              onChange={(event) => {
-                const height = Math.min(160, Math.max(20, Number(event.target.value) || 20))
+            <input type="text" inputMode="numeric" value={logoHeight}
+              onChange={(event) => { setLogoHeight(event.target.value.replace(/[^0-9]/g, '')); setLastEditedLogoDimension('height') }}
+              onBlur={() => {
+                const height = Math.min(160, Math.max(20, Number(logoHeight) || 64))
                 setLogoHeight(String(height))
                 setLogoWidth(String(Math.round(height * 240 / 64)))
               }}
             />
-            <small>Automatically adjusts when the logo width changes, and vice versa.</small>
+            <small>Enter height; width updates proportionally when you leave the field.</small>
           </label>
           <div className="schools-form-actions">
             <button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save Changes' : <><Plus size={16} /> Create School</>}</button>
