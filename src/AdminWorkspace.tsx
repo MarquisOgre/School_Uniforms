@@ -1535,8 +1535,9 @@ function Products({
       const catalogRows = assignedBranchIds.map((id) => ({
         branch_id: id,
         product_id: productId,
-        branch_price:
-          existingPriceMap[id] ?? Number(editing.offer_price ?? editing.base_price ?? 0),
+        // Demo catalogue: keep each assigned branch price synchronized with the
+        // product's current offer/base price when an administrator edits pricing.
+        branch_price: Number(editing.offer_price ?? editing.base_price ?? 0),
         sort_order: existingOrderMap[id] ?? (maxOrderByBranch[id] ?? -1) + 1,
         is_visible: editing.status === 'active',
       }))
