@@ -13681,3 +13681,419 @@ body {
   color: var(--muted);
   font-size: 10px;
 }
+
+
+/* =========================================================
+   RESPONSIVE SYSTEM — FINAL OVERRIDES
+   Applies consistently to public, customer, product, checkout
+   and administration screens at phone, tablet and desktop widths.
+   ========================================================= */
+
+:root {
+  --page-gutter: clamp(14px, 3vw, 32px);
+}
+html, body, #root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+}
+body { overflow-x: hidden; }
+img, video, canvas, svg { max-width: 100%; }
+input, select, textarea, button { max-width: 100%; }
+input, select, textarea { min-width: 0; }
+button, a { touch-action: manipulation; }
+* { min-width: 0; }
+.portal, .portal-layout, .portal-main, .customer-page-frame-content,
+.workspace-body, .admin-workspace, .admin-portal-main {
+  box-sizing: border-box;
+}
+.portal-main, .customer-page-frame-content, .workspace-body { min-width: 0; }
+.portal-content, .dashboard-content, .customer-page-frame-content,
+.workspace-body, .content, .page-content {
+  max-width: 100%;
+}
+table { max-width: 100%; }
+input, select, textarea { font-size: 16px; } /* Prevent iOS zoom on focus */
+
+/* Public pages */
+.site-header { gap: 18px; }
+.site-header nav { flex-wrap: wrap; }
+.hero, .feature-strip, .how-section, .school-callout, .site-footer {
+  width: min(100% - 2 * var(--page-gutter), 1280px);
+}
+.hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero-visual { min-width: 0; }
+.hero-visual img { max-width: 100%; }
+.site-footer > * { min-width: 0; }
+
+/* Customer header: never overlay the account buttons on the school logo. */
+.global-header-customer { width: 100%; }
+.global-header-customer .global-header-inner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.global-header-customer .global-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.global-header-customer .global-brand > img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(100%, 230px) !important;
+  max-height: 58px !important;
+  object-fit: contain;
+}
+.global-header-customer .global-brand .customer-header-account-actions {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 auto;
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.global-header-customer .global-header-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.customer-header-icon { flex: 0 0 40px; }
+
+/* Product imagery and detail layouts: contain the full garment/model image. */
+.product-detail, .product-detail-layout, .detail-layout,
+.product-details, .product-detail-page, .product-view,
+.product-detail-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.product-detail img, .product-detail-layout img, .detail-layout img,
+.product-details img, .product-detail-page img, .product-view img,
+.product-gallery img, .product-image img, .product-main-image img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.product-image, .product-gallery, .product-main-image,
+.product-detail-image, .product-detail-media {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.product-image img, .product-gallery img, .product-main-image img,
+.product-detail-image img, .product-detail-media img {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 760px);
+  object-fit: contain;
+  object-position: center top;
+}
+.product-detail-layout, .detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  gap: clamp(18px, 3vw, 42px);
+}
+
+/* Flexible grids should shrink rather than force the viewport wider. */
+[class*="grid"] { min-width: 0; }
+.catalog-grid, .product-grid, .package-grid, .packages-grid,
+.media-library-grid, .portal-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.card, .product-card, .package-card, .workspace-card,
+.home-edit-card, .admin-card { min-width: 0; max-width: 100%; }
+.card img, .product-card img, .package-card img { max-width: 100%; }
+
+/* Long content, toolbars and action groups wrap safely. */
+.workspace-heading, .workspace-toolbar, .workspace-actions,
+.page-heading, .section-heading, .catalog-toolbar,
+.products-toolbar, .packages-toolbar, .orders-toolbar,
+.form-actions, .checkout-actions, .schools-page-intro,
+.schools-section-heading, .cms-item-heading {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.workspace-body > *, .customer-page-frame-content > * { max-width: 100%; }
+.workspace-scroll, .table-scroll, .orders-table-wrap,
+.inventory-table-wrap, .schools-table-wrap, .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table { width: 100%; }
+
+/* Form layouts */
+.form-grid, .form-row, .checkout-grid, .checkout-layout,
+.profile-grid, .cms-field-grid, .schools-form {
+  min-width: 0;
+}
+.form-grid > *, .form-row > *, .checkout-grid > *,
+.profile-grid > *, .cms-field-grid > * { min-width: 0; max-width: 100%; }
+input, select, textarea { width: 100%; box-sizing: border-box; }
+textarea { resize: vertical; }
+.primary-button, .secondary-button { min-height: 44px; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero { gap: 32px; padding-top: 56px; }
+  .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature:nth-child(2) { border-right: 0; }
+  .feature:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .product-detail-layout, .detail-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .admin-workspace, .workspace-body { max-width: 100%; }
+}
+
+/* Phones and narrow tablets */
+@media (max-width: 760px) {
+  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+  .site-header {
+    height: auto;
+    min-height: 68px;
+    width: 100%;
+    padding: 12px var(--page-gutter);
+    flex-wrap: wrap;
+  }
+  .site-header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .site-header nav.is-open { display: flex; }
+  .mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+  .brand-logo { width: min(165px, 55vw); max-height: 46px; }
+  .hero {
+    width: 100%;
+    padding: 42px var(--page-gutter) 34px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .hero h1 { font-size: clamp(38px, 10vw, 58px); }
+  .hero-copy > p { font-size: 15px; }
+  .hero-actions { flex-wrap: wrap; gap: 14px; }
+  .hero-visual { min-height: 360px; border-radius: 22px; }
+  .hero-fashion-card { width: min(340px, 78%); }
+  .hero-fashion-card img { height: 230px; }
+  .hero-orbit-one { width: 330px; height: 330px; }
+  .hero-orbit-two { width: 250px; height: 250px; }
+  .floating-card { left: 12px; bottom: 12px; padding: 10px; }
+  .feature-strip {
+    width: calc(100% - 2 * var(--page-gutter));
+    margin: 0 auto 56px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature, .feature:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .feature:last-child { border-bottom: 0; }
+  .how-section, .school-callout {
+    width: calc(100% - 2 * var(--page-gutter));
+    margin-bottom: 56px;
+  }
+  .section-heading h2, .school-callout h2 { font-size: clamp(28px, 7vw, 38px); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .school-callout { padding: 26px 20px; flex-direction: column; align-items: flex-start; }
+  .site-footer {
+    width: 100%;
+    padding: 28px var(--page-gutter);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .global-header-customer .global-header-inner {
+    min-height: 68px !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .global-header-customer .global-brand { gap: 7px !important; }
+  .global-header-customer .global-brand > img {
+    max-width: clamp(90px, 32vw, 160px) !important;
+    max-height: 44px !important;
+  }
+  .global-header-customer .global-brand .customer-header-account-actions {
+    position: static !important;
+    gap: 5px !important;
+  }
+  .global-header-customer .global-brand .customer-header-icon {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    flex-basis: 36px !important;
+  }
+  .global-header-customer .global-header-actions { gap: 5px !important; }
+  .global-header-customer .global-header-actions .global-button {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .portal, .portal-layout, .portal-main, .admin-portal-layout,
+  .admin-shell, .admin-workspace, .admin-portal-main {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .portal { display: block !important; min-height: 100vh !important; }
+  .portal-layout, .admin-portal-layout { display: block !important; }
+  .portal .sidebar, .admin-sidebar {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 8px 10px !important;
+    overflow: visible !important;
+  }
+  .portal .sidebar .portal-brand, .portal .sidebar .school-scope { display: none !important; }
+  .portal .sidebar nav, .admin-sidebar nav, .admin-sidebar .admin-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 6px !important;
+    padding: 0 0 4px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portal .sidebar nav button, .admin-sidebar nav button,
+  .admin-sidebar .admin-nav button {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    width: auto !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  .portal .sidebar-logout { display: none !important; }
+  .portal .portal-header {
+    padding: 16px var(--page-gutter) !important;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .portal .portal-header h1 { font-size: clamp(25px, 7vw, 34px) !important; }
+  .portal .portal-header .header-user { max-width: 100%; }
+  .portal-content, .dashboard-content, .customer-page-frame-content,
+  .workspace-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px var(--page-gutter) 28px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  .product-detail, .product-detail-layout, .detail-layout,
+  .product-details, .product-detail-page, .product-view,
+  .cart-layout, .checkout-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 18px !important;
+  }
+  .product-detail > *, .product-detail-layout > *, .detail-layout > *,
+  .product-details > *, .product-detail-page > *, .product-view > *,
+  .cart-layout > *, .checkout-layout > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .product-image img, .product-gallery img, .product-main-image img,
+  .product-detail-image img, .product-detail-media img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 68vh !important;
+    object-fit: contain !important;
+  }
+  .catalog-grid, .product-grid, .package-grid, .packages-grid,
+  .media-library-grid, .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .dashboard-family-offers-grid, .dashboard-content .shop-cards,
+  .dashboard-content .portal-grid, .dashboard-stats-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .form-grid, .form-row, .checkout-grid, .profile-grid,
+  .cms-field-grid, .schools-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .workspace-heading, .workspace-toolbar, .page-heading,
+  .catalog-toolbar, .products-toolbar, .packages-toolbar,
+  .orders-toolbar, .form-actions, .checkout-actions {
+    align-items: stretch;
+    flex-wrap: wrap !important;
+  }
+  .login-card { width: 100%; max-width: 460px; padding: 26px 20px; }
+  .login-overlay { padding: 12px; }
+  .schools-page-intro, .schools-section-heading { flex-wrap: wrap; }
+  .admin-workspace .workspace-body { padding: 16px var(--page-gutter) 28px !important; }
+  .chat-widget, .chat-launcher, .chat-button {
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  :root { --page-gutter: 12px; }
+  .global-header-customer .global-header-inner { gap: 5px !important; }
+  .global-header-customer .global-brand { gap: 5px !important; }
+  .global-header-customer .global-brand > img {
+    max-width: min(30vw, 118px) !important;
+  }
+  .global-header-customer .global-brand .customer-header-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex-basis: 32px !important;
+  }
+  .global-header-customer .global-header-actions .global-button {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  .portal .portal-header { padding: 14px 12px !important; }
+  .portal .portal-header h1 { font-size: 26px !important; }
+  .portal-content, .dashboard-content, .customer-page-frame-content,
+  .workspace-body { padding: 14px 12px 24px !important; }
+  .catalog-grid, .product-grid, .package-grid, .packages-grid,
+  .media-library-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { min-height: 300px; }
+  .hero-fashion-card img { height: 190px; }
+  .demo-credential-row { grid-template-columns: minmax(0, 1fr) !important; gap: 5px; }
+  table { min-width: 620px; }
+}
+
+/* Respect reduced-motion settings and avoid hover-only interactions on touch. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
