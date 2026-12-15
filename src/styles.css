@@ -13399,3 +13399,37 @@ body {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* Homepage school selector */
+.school-selector-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(20, 42, 50, 0.16);
+  border-radius: 10px;
+  background: #fff;
+  color: #18313a;
+}
+.school-selector-home select {
+  max-width: 220px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .school-selector-home {
+    width: 100%;
+    justify-content: center;
+  }
+  .school-selector-home select {
+    max-width: min(68vw, 260px);
+  }
+}
