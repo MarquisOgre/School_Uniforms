@@ -43,14 +43,28 @@ Deno.serve(async (req) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    const { data: profile, error: profileError } = await admin
+    // Prefer a branch-specific profile. For the demo, allow the same
+    // customer account to enter another selected school's branch as well.
+    let { data: profile, error: profileError } = await admin
       .from("profiles")
       .select("id, full_name, role, branch_id, status")
       .eq("branch_id", branch_id)
       .eq("login_id", login_id.trim())
       .maybeSingle();
 
-    if (profileError || !profile || profile.status !== "active") {
+    if (!profile && !profileError) {
+      const { data: matches, error: lookupError } = await admin
+        .from("profiles")
+        .select("id, full_name, role, branch_id, status")
+        .eq("login_id", login_id.trim())
+        .eq("role", "customer")
+        .eq("status", "active")
+        .limit(2);
+      profileError = lookupError;
+      if (!lookupError && matches?.length === 1) profile = matches[0];
+    }
+
+    if (profileError || !profile || profile.status !== "active" || profile.role !== "customer") {
       return json({ error: "Invalid branch, ID, or password." }, 401);
     }
 
@@ -82,6 +96,19 @@ Deno.serve(async (req) => {
 
     if (signInError || !sessionData.session) {
       return json({ error: "Invalid school, branch, ID, or password." }, 401);
+    }
+
+    // Demo-only convenience: re-scope the single demo customer profile to
+    // the branch selected on the homepage/login flow after credentials pass.
+    if (profile.branch_id !== branch_id) {
+      const { error: scopeError } = await admin
+        .from("profiles")
+        .update({ branch_id })
+        .eq("id", profile.id);
+      if (scopeError) {
+        console.error("Unable to apply selected demo branch", scopeError);
+        return json({ error: "Unable to open the selected school's portal." }, 500);
+      }
     }
 
     return json({
