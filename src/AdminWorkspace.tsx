@@ -357,13 +357,33 @@ function Schools() {
           </label>
           <label className="schools-form-field">
             <span>Logo Width (px)</span>
-            <input type="number" min="40" max="600" value={logoWidth} onChange={(event) => setLogoWidth(event.target.value)} />
-            <small>Controls this school's logo width independently.</small>
+            <input
+              type="number"
+              min="75"
+              max="600"
+              value={logoWidth}
+              onChange={(event) => {
+                const width = Math.min(600, Math.max(75, Number(event.target.value) || 75))
+                setLogoWidth(String(width))
+                setLogoHeight(String(Math.round(width * 64 / 240)))
+              }}
+            />
+            <small>Width and height stay linked to the standard 240:64 logo proportion.</small>
           </label>
           <label className="schools-form-field">
             <span>Logo Height (px)</span>
-            <input type="number" min="20" max="240" value={logoHeight} onChange={(event) => setLogoHeight(event.target.value)} />
-            <small>Controls this school's logo height independently.</small>
+            <input
+              type="number"
+              min="20"
+              max="160"
+              value={logoHeight}
+              onChange={(event) => {
+                const height = Math.min(160, Math.max(20, Number(event.target.value) || 20))
+                setLogoHeight(String(height))
+                setLogoWidth(String(Math.round(height * 240 / 64)))
+              }}
+            />
+            <small>Automatically adjusts when the logo width changes, and vice versa.</small>
           </label>
           <div className="schools-form-actions">
             <button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save Changes' : <><Plus size={16} /> Create School</>}</button>
