@@ -925,7 +925,7 @@ export default function HomePage({
   const [showLogin, setShowLogin] = useState(false),
     [branches, setBranches] = useState<BranchOption[]>([])
   const [schools, setSchools] = useState<SchoolOption[]>([])
-  const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem('school_uniform_selected_school') || '')
+  const [selectedSchool, setSelectedSchool] = useState('')
   const [branch, setBranch] = useState(''),
     [parentId, setParentId] = useState(''),
     [password, setPassword] = useState('')
@@ -942,10 +942,17 @@ export default function HomePage({
       if (cancelled || error) return
       const list = (data || []) as SchoolOption[]
       setSchools(list)
-      const saved = localStorage.getItem('school_uniform_selected_school')
-      const next = list.some((school) => school.id === saved) ? saved! : list.find((school) => school.is_default)?.id || list[0]?.id || ''
+      // Keep a visitor's choice only for the current browser tab session.
+      // On a fresh visit, always use the administrator-configured default school.
+      const sessionSaved = sessionStorage.getItem('school_uniform_session_school')
+      const next = list.some((school) => school.id === sessionSaved)
+        ? sessionSaved!
+        : list.find((school) => school.is_default)?.id || list[0]?.id || ''
       setSelectedSchool(next)
-      if (next) localStorage.setItem('school_uniform_selected_school', next)
+      if (next) {
+        sessionStorage.setItem('school_uniform_session_school', next)
+        localStorage.setItem('school_uniform_selected_school', next)
+      }
       const school = list.find((item) => item.id === next)
       if (school) {
         localStorage.setItem('school_uniform_selected_school_logo', school.logo_url || '')
@@ -962,6 +969,7 @@ export default function HomePage({
     setSelectedSchool(id)
     setBranch('')
     setBranches([])
+    sessionStorage.setItem('school_uniform_session_school', id)
     localStorage.setItem('school_uniform_selected_school', id)
     const school = schools.find((item) => item.id === id)
     localStorage.setItem('school_uniform_selected_school_logo', school?.logo_url || '')
