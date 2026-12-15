@@ -20,6 +20,7 @@ import { supabase } from './lib/supabase'
 import { applySiteFavicon, DEFAULT_LOGO_URL, loadSiteBranding } from './lib/branding'
 
 export type BranchOption = { id: string; name: string }
+export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null }
 
 export const DEFAULT_HOME: any = {
   sections: {
@@ -135,8 +136,10 @@ export const DEFAULT_HOME: any = {
   },
 }
 
-function Landing({ onLogin }: { onLogin: () => void }) {
+function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin: () => void; schools: SchoolOption[]; selectedSchool: string; onSchoolChange: (id: string) => void }) {
   const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO_URL)
+  const activeSchool = schools.find((school) => school.id === selectedSchool)
+  const schoolLogo = activeSchool?.logo_url || logoUrl
   useEffect(() => {
     const load = () => {
       void loadSiteBranding().then((branding) => {
@@ -209,7 +212,7 @@ function Landing({ onLogin }: { onLogin: () => void }) {
     return () => window.clearInterval(t)
   }, [slides.length])
   if (publicPage !== 'home')
-    return <PublicPage page={publicPage} onLogin={onLogin} onNavigate={go} />
+    return <PublicPage page={publicPage} onLogin={onLogin} onNavigate={go} logoUrl={schoolLogo} />
   const current = slides[Math.min(slide, Math.max(0, slides.length - 1))]
   const next = () => setSlide((s) => (s + 1) % slides.length),
     prev = () => setSlide((s) => (s + slides.length - 1) % slides.length)
@@ -218,7 +221,7 @@ function Landing({ onLogin }: { onLogin: () => void }) {
       <header className="store-header exact-header">
         <div className="store-header-inner">
           <button className="brand-button" onClick={() => go('home')} aria-label="Go to home">
-            <img className="brand-logo" src="/Narayana-Logo.png" alt="Narayana Schools" />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School Uniforms"} />
           </button>
           <nav className={menu ? 'nav-open' : ''}>
             <a className="active" onClick={() => go('home')}>
@@ -229,6 +232,14 @@ function Landing({ onLogin }: { onLogin: () => void }) {
             <a onClick={() => go('contact')}>Contact</a>
           </nav>
           <div className="exact-header-icons">
+            <label className="school-selector-home" aria-label="Select your school">
+              <Building2 size={16} />
+              <select value={selectedSchool} onChange={(event) => onSchoolChange(event.target.value)} disabled={!schools.length}>
+                {!schools.length && <option value="">No schools available</option>}
+                {schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}
+              </select>
+              <ChevronDown size={15} />
+            </label>
             <button className="header-login-button" onClick={onLogin}>
               Parent Login <ArrowRight size={15} />
             </button>
@@ -464,7 +475,7 @@ function Landing({ onLogin }: { onLogin: () => void }) {
       {home.sections?.footer !== false && (
         <footer className="store-footer exact-footer">
           <div className="footer-brand">
-            <img className="brand-logo" src="/logo.png" alt="Artisan" />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} />
             <p>{home.footer.tagline}</p>
           </div>
           <div className="footer-nav">
@@ -502,10 +513,12 @@ function PublicPage({
   page,
   onLogin,
   onNavigate,
+  logoUrl,
 }: {
   page: string
   onLogin: () => void
   onNavigate: (p: string) => void
+  logoUrl: string
 }) {
   const info: { [key: string]: { eyebrow: string; title: string; text: string } } = {
     'how-it-works': {
@@ -570,7 +583,7 @@ function PublicPage({
       <header className="store-header exact-header">
         <div className="store-header-inner">
           <button className="brand-button" onClick={() => onNavigate('home')}>
-            <img className="brand-logo" src="/logo.png" alt="Artisan" />
+            <img className="brand-logo" src={logoUrl} alt="Selected school" />
           </button>
           <nav>
             <a onClick={() => onNavigate('home')}>Home</a>
@@ -645,7 +658,7 @@ function PublicPage({
       <footer className="store-footer exact-footer">
         <div className="footer-brand">
           <button className="brand-button" onClick={() => onNavigate('home')}>
-            <img className="brand-logo" src="/logo.png" alt="Artisan" />
+            <img className="brand-logo" src={logoUrl} alt="Selected school" />
           </button>
           <p>School uniforms, made simple.</p>
         </div>
@@ -905,6 +918,8 @@ export default function HomePage({
 }) {
   const [showLogin, setShowLogin] = useState(false),
     [branches, setBranches] = useState<BranchOption[]>([])
+  const [schools, setSchools] = useState<SchoolOption[]>([])
+  const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem('school_uniform_selected_school') || '')
   const [branch, setBranch] = useState(''),
     [parentId, setParentId] = useState(''),
     [password, setPassword] = useState('')
@@ -914,13 +929,47 @@ export default function HomePage({
     [error, setError] = useState('')
 
   useEffect(() => {
+    let cancelled = false
+    async function loadSchools() {
+      if (!supabase) return
+      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url').eq('status','active').order('name')
+      if (cancelled || error) return
+      const list = (data || []) as SchoolOption[]
+      setSchools(list)
+      const saved = localStorage.getItem('school_uniform_selected_school')
+      const next = list.some((school) => school.id === saved) ? saved! : list[0]?.id || ''
+      setSelectedSchool(next)
+      if (next) localStorage.setItem('school_uniform_selected_school', next)
+      const school = list.find((item) => item.id === next)
+      if (school) {
+        localStorage.setItem('school_uniform_selected_school_logo', school.logo_url || '')
+        localStorage.setItem('school_uniform_selected_school_name', school.name)
+        window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
+      }
+    }
+    void loadSchools()
+    return () => { cancelled = true }
+  }, [])
+
+  const changeSchool = (id: string) => {
+    setSelectedSchool(id)
+    setBranch('')
+    setBranches([])
+    localStorage.setItem('school_uniform_selected_school', id)
+    const school = schools.find((item) => item.id === id)
+    localStorage.setItem('school_uniform_selected_school_logo', school?.logo_url || '')
+    localStorage.setItem('school_uniform_selected_school_name', school?.name || '')
+    window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
+  }
+
+  useEffect(() => {
     const openLogin = () => setShowLogin(true)
     window.addEventListener('open-parent-login', openLogin)
     return () => window.removeEventListener('open-parent-login', openLogin)
   }, [])
 
   useEffect(() => {
-    if (!showLogin || branches.length) return
+    if (!showLogin || !selectedSchool || branches.length) return
     let cancelled = false
     async function load() {
       const client = supabase
@@ -933,6 +982,7 @@ export default function HomePage({
         .from('branches')
         .select('id,name')
         .eq('status', 'active')
+        .eq('school_id', selectedSchool)
         .order('name')
       if (cancelled) return
       if (error) setError('Unable to load branches: ' + error.message)
@@ -947,7 +997,7 @@ export default function HomePage({
     return () => {
       cancelled = true
     }
-  }, [showLogin, branches.length])
+  }, [showLogin, branches.length, selectedSchool])
   async function login() {
     const client = supabase
     if (!client || !branch || !parentId.trim() || !password || loggingIn) return
@@ -978,6 +1028,9 @@ export default function HomePage({
         branch,
         parentId: parentId.trim(),
         branchName,
+        schoolId: selectedSchool,
+        schoolName: schools.find((school) => school.id === selectedSchool)?.name || '',
+        schoolLogo: schools.find((school) => school.id === selectedSchool)?.logo_url || '',
         customerPage: 'dashboard',
       }),
     )
@@ -987,7 +1040,7 @@ export default function HomePage({
   }
   return (
     <>
-      <Landing onLogin={() => setShowLogin(true)} />
+      <Landing onLogin={() => setShowLogin(true)} schools={schools} selectedSchool={selectedSchool} onSchoolChange={changeSchool} />
       {showLogin && (
         <div className="login-overlay">
           <section className="login-card login-card-large">
@@ -995,7 +1048,7 @@ export default function HomePage({
               <X size={20} />
             </button>
             <div className="brand-mark">
-              <img className="login-logo-image" src="/Narayana-Logo.png" alt="Narayana Schools" />
+              <img className="login-logo-image" src={schools.find((school) => school.id === selectedSchool)?.logo_url || DEFAULT_LOGO_URL} alt={schools.find((school) => school.id === selectedSchool)?.name || "Selected school"} />
             </div>
             <p className="eyebrow">SECURE SCHOOL PORTAL</p>
             {/* <h1>Welcome back</h1> */}
