@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode, type FormEvent } from 'react'
 import {
   Plus,
   Save,
@@ -229,7 +229,7 @@ function Schools() {
   }
   useEffect(() => { void load() }, [])
 
-  const createSchool = async (event: React.FormEvent) => {
+  const createSchool = async (event: FormEvent) => {
     event.preventDefault()
     setError('')
     setSuccess('')
