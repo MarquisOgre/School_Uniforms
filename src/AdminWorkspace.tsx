@@ -240,7 +240,7 @@ function Schools() {
     setSaving(true)
     const result = await dbFrom('schools').insert({
       name: name.trim(),
-      code: code.trim().toUpperCase().replace(/\\s+/g, '-'),
+      code: code.trim().toUpperCase().replace(/\s+/g, '-'),
       logo_url: logoUrl.trim() || null,
       status: 'active',
     })
