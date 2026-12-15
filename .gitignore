@@ -5,3 +5,6 @@ dist
 .env.*.local
 .DS_Store
 *.log
+supabase
+backup_data.sql
+backup_schema.sql
