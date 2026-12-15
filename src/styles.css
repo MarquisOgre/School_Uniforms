@@ -8346,7 +8346,7 @@ a {
 }
 
 .admin-workspace .workspace-products .product-table-header {
-  grid-template-columns: 2.2fr 1.35fr 0.85fr 0.95fr 0.7fr 0.95fr 0.75fr;
+  grid-template-columns: 2fr 1.25fr 1.25fr 0.8fr 0.9fr 0.65fr 0.9fr 0.75fr;
   min-width: 0;
   background: #faf6ef;
   border-bottom: 1px solid #ded5c8;
