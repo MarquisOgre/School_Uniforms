@@ -20,7 +20,7 @@ import { supabase } from './lib/supabase'
 import { applySiteFavicon, DEFAULT_LOGO_URL, loadSiteBranding } from './lib/branding'
 
 export type BranchOption = { id: string; name: string }
-export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null }
+export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null; is_default: boolean }
 
 export const DEFAULT_HOME: any = {
   sections: {
@@ -142,6 +142,7 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
   const schoolLogo = activeSchool?.logo_url || logoUrl
   useEffect(() => {
     if (!activeSchool) return
+    document.title = activeSchool.name
     if (activeSchool.favicon_url) applySiteFavicon(activeSchool.favicon_url)
     else void loadSiteBranding().then((branding) => applySiteFavicon(branding.faviconUrl))
   }, [activeSchool?.id, activeSchool?.favicon_url])
@@ -937,12 +938,12 @@ export default function HomePage({
     let cancelled = false
     async function loadSchools() {
       if (!supabase) return
-      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url,favicon_url').eq('status','active').order('name')
+      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url,favicon_url,is_default').eq('status','active').order('name')
       if (cancelled || error) return
       const list = (data || []) as SchoolOption[]
       setSchools(list)
       const saved = localStorage.getItem('school_uniform_selected_school')
-      const next = list.some((school) => school.id === saved) ? saved! : list[0]?.id || ''
+      const next = list.some((school) => school.id === saved) ? saved! : list.find((school) => school.is_default)?.id || list[0]?.id || ''
       setSelectedSchool(next)
       if (next) localStorage.setItem('school_uniform_selected_school', next)
       const school = list.find((item) => item.id === next)
