@@ -43,14 +43,14 @@ export function GlobalHeader({
     const load = () => {
       void loadSiteBranding().then((branding) => {
         if (!localStorage.getItem('school_uniform_selected_school_logo')) setLogo(branding.logoUrl)
-        applySiteFavicon(branding.faviconUrl)
+        applySiteFavicon(localStorage.getItem('school_uniform_selected_school_favicon') || branding.faviconUrl)
       })
     }
     load()
     const onUpdate = (event: Event) => {
       const detail = (event as CustomEvent<{ logoUrl?: string; faviconUrl?: string }>).detail
       if (detail?.logoUrl) setLogo(detail.logoUrl)
-      if (detail?.faviconUrl) applySiteFavicon(detail.faviconUrl)
+      if (detail?.faviconUrl && !localStorage.getItem('school_uniform_selected_school_favicon')) applySiteFavicon(detail.faviconUrl)
     }
     const onSchoolChange = (event: Event) => {
       const school = (event as CustomEvent<{ logo_url?: string; favicon_url?: string }>).detail
