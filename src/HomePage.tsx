@@ -972,19 +972,38 @@ export default function HomePage({
         return
       }
       setLoadingBranches(true)
-      const { data, error } = await client
-        .from('branches')
-        .select('id,name,school_id')
-        .eq('status', 'active')
-        .order('name')
+      const [{ data, error }, { data: schoolRows }] = await Promise.all([
+        client
+          .from('branches')
+          .select('id,name,school_id')
+          .eq('status', 'active')
+          .order('name'),
+        client
+          .from('schools')
+          .select('id,is_default')
+          .eq('status', 'active')
+          .order('name'),
+      ])
       if (cancelled) return
       if (error) setError('Unable to load branches: ' + error.message)
       else {
         const list = data ?? []
         setBranches(list)
-        if (list.length === 1) {
-          setBranch(list[0].id)
-          setSelectedSchool(list[0].school_id)
+
+        // Preselect a branch belonging to the administrator-configured default school.
+        // If that school has multiple branches, use the first branch in the ordered list.
+        const defaultSchoolId =
+          schoolRows?.find((school: any) => school.is_default)?.id ||
+          selectedSchool ||
+          schoolRows?.[0]?.id ||
+          ''
+        const defaultBranch =
+          list.find((item: BranchOption) => item.school_id === defaultSchoolId) || list[0]
+        if (defaultBranch) {
+          setBranch(defaultBranch.id)
+          setSelectedSchool(defaultBranch.school_id)
+        } else {
+          setBranch('')
         }
       }
       setLoadingBranches(false)
