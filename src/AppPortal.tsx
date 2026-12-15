@@ -831,7 +831,7 @@ function Packages({
       }
       const p = await client
         .from('uniform_packages')
-        .select('id,name,description,gender,image_url,base_price,offer_price,discount_percentage')
+        .select('id,name,description,gender,image_url,image_gallery,base_price,offer_price,discount_percentage')
         .in('id', packageIds)
         .eq('status', 'active')
         .order('name')
@@ -855,6 +855,7 @@ function Packages({
           description: string | null
           gender: string | null
           image_url: string | null
+          image_gallery: string[] | null
           base_price: number | null
           offer_price: number | null
           discount_percentage: number | null
@@ -925,7 +926,8 @@ function Packages({
               quantity: 1,
               text: x.description || 'Complete school-approved package',
               sourceId: x.id,
-              image: x.image_url || '/category-packages.jpg',
+              image: x.image_url || x.image_gallery?.[0] || '/category-packages.jpg',
+              imageGallery: Array.isArray(x.image_gallery) ? x.image_gallery : [],
               bundleItems: components.map((i) => i.quantity + ' × ' + i.title),
               bundleComponents: components,
             }
