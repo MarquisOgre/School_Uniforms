@@ -141,6 +141,11 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
   const activeSchool = schools.find((school) => school.id === selectedSchool)
   const schoolLogo = activeSchool?.logo_url || logoUrl
   useEffect(() => {
+    if (!activeSchool) return
+    if (activeSchool.favicon_url) applySiteFavicon(activeSchool.favicon_url)
+    else void loadSiteBranding().then((branding) => applySiteFavicon(branding.faviconUrl))
+  }, [activeSchool?.id, activeSchool?.favicon_url])
+  useEffect(() => {
     const load = () => {
       void loadSiteBranding().then((branding) => {
         setLogoUrl(branding.logoUrl)
