@@ -149,14 +149,14 @@ function Landing({ onLogin, schools, selectedSchool, onSchoolChange }: { onLogin
     const load = () => {
       void loadSiteBranding().then((branding) => {
         setLogoUrl(branding.logoUrl)
-        applySiteFavicon(branding.faviconUrl)
+        applySiteFavicon(localStorage.getItem('school_uniform_selected_school_favicon') || branding.faviconUrl)
       })
     }
     load()
     const onUpdate = (event: Event) => {
       const detail = (event as CustomEvent<{ logoUrl?: string; faviconUrl?: string }>).detail
       if (detail?.logoUrl) setLogoUrl(detail.logoUrl)
-      if (detail?.faviconUrl) applySiteFavicon(detail.faviconUrl)
+      if (detail?.faviconUrl && !localStorage.getItem('school_uniform_selected_school_favicon')) applySiteFavicon(detail.faviconUrl)
     }
     window.addEventListener('site-branding:updated', onUpdate)
     return () => window.removeEventListener('site-branding:updated', onUpdate)
