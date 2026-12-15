@@ -219,6 +219,7 @@ function Schools() {
   const [code, setCode] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
   const [faviconUrl, setFaviconUrl] = useState('')
+  const [editingSchoolId, setEditingSchoolId] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -239,13 +240,16 @@ function Schools() {
       return
     }
     setSaving(true)
-    const result = await dbFrom('schools').insert({
+    const payload = {
       name: name.trim(),
       code: code.trim().toUpperCase().replace(/\s+/g, '-'),
       logo_url: logoUrl.trim() || null,
       favicon_url: faviconUrl.trim() || null,
       status: 'active',
-    })
+    }
+    const result = editingSchoolId
+      ? await dbFrom('schools').update(payload).eq('id', editingSchoolId)
+      : await dbFrom('schools').insert(payload)
     setSaving(false)
     if (result.error) {
       setError(result.error.message)
@@ -255,7 +259,8 @@ function Schools() {
     setCode('')
     setLogoUrl('')
     setFaviconUrl('')
-    setSuccess('School created successfully.')
+    setEditingSchoolId(null)
+    setSuccess(editingSchoolId ? 'School branding updated successfully.' : 'School created successfully.')
     await load()
   }
 
@@ -269,14 +274,14 @@ function Schools() {
   return (
     <div className="workspace-stack">
       <Panel>
-        <h2>Add a School</h2>
+        <h2>{editingSchoolId ? 'Edit School Branding' : 'Add a School'}</h2>
         <p>Create a school profile. You can assign its branches from Branch Management.</p>
         <form onSubmit={(event) => void createSchool(event)} className="workspace-form-grid">
           <label>School Name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Indus School" /></label>
           <label>School Code<input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. INDUS" /></label>
           <label>School Logo URL<input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" /></label>
           <label>School Favicon URL<input value={faviconUrl} onChange={(event) => setFaviconUrl(event.target.value)} placeholder="https://... or /favicon.ico" /></label>
-          <div className="workspace-form-wide"><button className="primary-button" disabled={saving}>{saving ? 'Creating...' : <><Plus size={15} /> Create School</>}</button></div>
+          <div className="workspace-form-wide" style={{display:'flex',gap:10}}><button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save School' : <><Plus size={15} /> Create School</>}</button>{editingSchoolId && <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(null); setName(''); setCode(''); setLogoUrl(''); setFaviconUrl('') }}>Cancel</button>}</div>
         </form>
         <ErrorBox text={error} />
         {success && <div className="workspace-success">{success}</div>}
@@ -289,7 +294,7 @@ function Schools() {
             <tbody>{schools.map((school) => <tr key={school.id}>
               <td><div style={{display:'flex',alignItems:'center',gap:10}}>{school.logo_url && <img src={school.logo_url} alt="" style={{width:36,height:36,objectFit:'contain'}} />}<strong>{school.name}</strong></div></td>
               <td>{school.code}</td><td>{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" style={{width:24,height:24,objectFit:'contain'}} /> : '—'}</td><td>{school.status}</td>
-              <td><button className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button></td>
+              <td><div style={{display:'flex',gap:8}}><button className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || '') }}>Edit</button><button className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button></div></td>
             </tr>)}</tbody>
           </table></div>
         ) : <div className="workspace-empty">No schools created yet.</div>}
