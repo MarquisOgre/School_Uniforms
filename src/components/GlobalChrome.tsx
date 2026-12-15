@@ -40,7 +40,7 @@ export function GlobalHeader({
   useEffect(() => {
     const load = () => {
       void loadSiteBranding().then((branding) => {
-        setLogo(branding.logoUrl)
+        if (!localStorage.getItem('school_uniform_selected_school_logo')) setLogo(branding.logoUrl)
         applySiteFavicon(branding.faviconUrl)
       })
     }
