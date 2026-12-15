@@ -20,7 +20,7 @@ import { supabase } from './lib/supabase'
 import { applySiteFavicon, DEFAULT_LOGO_URL, loadSiteBranding } from './lib/branding'
 
 export type BranchOption = { id: string; name: string }
-export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null }
+export type SchoolOption = { id: string; name: string; code: string; logo_url: string | null; favicon_url: string | null }
 
 export const DEFAULT_HOME: any = {
   sections: {
