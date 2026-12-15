@@ -937,7 +937,7 @@ export default function HomePage({
     let cancelled = false
     async function loadSchools() {
       if (!supabase) return
-      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url').eq('status','active').order('name')
+      const { data, error } = await (supabase as any).from('schools').select('id,name,code,logo_url,favicon_url').eq('status','active').order('name')
       if (cancelled || error) return
       const list = (data || []) as SchoolOption[]
       setSchools(list)
@@ -949,6 +949,7 @@ export default function HomePage({
       if (school) {
         localStorage.setItem('school_uniform_selected_school_logo', school.logo_url || '')
         localStorage.setItem('school_uniform_selected_school_name', school.name)
+        localStorage.setItem('school_uniform_selected_school_favicon', school.favicon_url || '')
         window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
       }
     }
@@ -964,6 +965,7 @@ export default function HomePage({
     const school = schools.find((item) => item.id === id)
     localStorage.setItem('school_uniform_selected_school_logo', school?.logo_url || '')
     localStorage.setItem('school_uniform_selected_school_name', school?.name || '')
+    localStorage.setItem('school_uniform_selected_school_favicon', school?.favicon_url || '')
     window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
   }
 
