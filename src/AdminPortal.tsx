@@ -697,7 +697,16 @@ function AdminPortal({ onBack }: { onBack: () => void }) {
           </button>
           <div className="demo-credentials admin-login-demo-credentials">
             <div className="demo-credentials-title">ADMIN LOGIN DETAILS</div>
-            <div className="demo-credential-row" aria-label="Administrator demo login details" style={{ cursor: 'default' }}>
+            <button
+              type="button"
+              className="demo-credential-row"
+              aria-label="Fill administrator demo login details"
+              onClick={() => {
+                setEmail('admin@gmail.com')
+                setPassword('Qwerty@123456')
+                setError('')
+              }}
+            >
               <span>
                 <small>Portal</small>
                 <strong>Administrator</strong>
@@ -710,7 +719,7 @@ function AdminPortal({ onBack }: { onBack: () => void }) {
                 <small>Password</small>
                 <strong>Qwerty@123456</strong>
               </span>
-            </div>
+            </button>
           </div>
           <button
             type="button"
