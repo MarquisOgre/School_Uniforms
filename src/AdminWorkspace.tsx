@@ -226,7 +226,7 @@ function Schools() {
   const [success, setSuccess] = useState('')
 
   const load = async () => {
-    const result = await dbFrom('schools').select('id,name,code,logo_url,favicon_url,status,created_at').order('name')
+    const result = await dbFrom('schools').select('id,name,code,logo_url,favicon_url,status,is_default,created_at').order('name')
     if (result.error) setError(result.error.message)
     else setSchools(result.data ?? [])
   }
@@ -270,6 +270,23 @@ function Schools() {
     const result = await dbFrom('schools').update({ status: next }).eq('id', school.id)
     if (result.error) setError(result.error.message)
     else await load()
+  }
+
+  const setDefaultSchool = async (school: any) => {
+    setError('')
+    setSuccess('')
+    const clearResult = await dbFrom('schools').update({ is_default: false }).eq('is_default', true)
+    if (clearResult.error) {
+      setError(clearResult.error.message)
+      return
+    }
+    const result = await dbFrom('schools').update({ is_default: true }).eq('id', school.id)
+    if (result.error) {
+      setError(result.error.message)
+      return
+    }
+    setSuccess(`${school.name} is now the default school.`)
+    await load()
   }
 
   return (
@@ -335,14 +352,15 @@ function Schools() {
                   <td>
                     <div className="schools-school-cell">
                       <div className="schools-logo-preview">{school.logo_url ? <img src={school.logo_url} alt="" /> : <Building2 size={21} />}</div>
-                      <div><strong>{school.name}</strong><small>{school.code}</small></div>
+                      <div><strong>{school.name}</strong><small>{school.code}{school.is_default ? ' • DEFAULT SCHOOL' : ''}</small></div>
                     </div>
                   </td>
                   <td><span className="schools-code">{school.code}</span></td>
                   <td><div className="schools-favicon-preview">{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" /> : <span>Not set</span>}</div></td>
-                  <td><span className={`schools-status ${school.status === 'active' ? 'is-active' : 'is-inactive'}`}>{school.status === 'active' ? 'Active' : 'Inactive'}</span></td>
+                  <td><span className={`schools-status ${school.status === 'active' ? 'is-active' : 'is-inactive'}`}>{school.status === 'active' ? 'Active' : 'Inactive'}</span>{school.is_default && <span className="schools-default-badge">Default</span>}</td>
                   <td><div className="schools-row-actions">
                     <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || ''); setSuccess(''); setError('') }}>Edit</button>
+                    {!school.is_default && school.status === 'active' && <button type="button" className="secondary-button" onClick={() => void setDefaultSchool(school)}>Set as Default</button>}
                     <button type="button" className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button>
                   </div></td>
                 </tr>
