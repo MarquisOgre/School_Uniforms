@@ -2477,15 +2477,22 @@ function PackageEditorScreen({
         </div>
 
         <div className="product-editor-images">
-          <div className="product-editor-section-title">Package Image</div>
+          <div className="product-editor-section-title">Package Cover Image</div>
           <div className="product-main-image">
             <ImagePicker
               value={editing.image_url || ''}
               folder="packages"
-              alt="Selected package"
+              alt="Selected package cover"
               onChange={(v) => setEditing({ ...editing, image_url: v })}
             />
           </div>
+          <div className="product-editor-section-title">Package Image Gallery</div>
+          <GalleryPicker
+            value={Array.isArray(editing.image_gallery) ? editing.image_gallery : []}
+            folder="packages"
+            onChange={(v) => setEditing({ ...editing, image_gallery: v })}
+          />
+          <small>Add, remove and reorder the images included in this uniform package.</small>
         </div>
       </section>
 
@@ -3922,6 +3929,8 @@ function Packages({
         offer_price: 0,
         discount_percentage: 0,
         status: 'active',
+        image_url: '',
+        image_gallery: [],
       })
     const refreshHandler = () => void load()
     window.addEventListener('packages:add', addHandler)
@@ -4086,7 +4095,8 @@ function Packages({
       slug,
       description: currentEditing.description || null,
       gender: currentEditing.gender,
-      image_url: currentEditing.image_url || null,
+      image_url: currentEditing.image_url || (Array.isArray(currentEditing.image_gallery) ? currentEditing.image_gallery[0] : null) || null,
+      image_gallery: Array.isArray(currentEditing.image_gallery) ? currentEditing.image_gallery : [],
       base_price: Number(currentEditing.base_price || 0),
       discount_percentage: Number(currentEditing.discount_percentage || 0),
       offer_price: Number(
