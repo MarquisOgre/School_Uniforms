@@ -693,6 +693,23 @@ function AdminPortal({ onBack }: { onBack: () => void }) {
           >
             {loading ? 'SIGNING IN...' : 'ADMIN LOGIN'}
           </button>
+          <div className="demo-credentials admin-login-demo-credentials">
+            <div className="demo-credentials-title">ADMIN LOGIN DETAILS</div>
+            <div className="demo-credential-row" aria-label="Administrator demo login details" style={{ cursor: 'default' }}>
+              <span>
+                <small>Portal</small>
+                <strong>Administrator</strong>
+              </span>
+              <span>
+                <small>Admin Login</small>
+                <strong>admin@gmail.com</strong>
+              </span>
+              <span>
+                <small>Password</small>
+                <strong>Qwerty@123456</strong>
+              </span>
+            </div>
+          </div>
           <button
             type="button"
             className="text-button"
