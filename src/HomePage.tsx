@@ -950,6 +950,8 @@ export default function HomePage({
         localStorage.setItem('school_uniform_selected_school_logo', school.logo_url || '')
         localStorage.setItem('school_uniform_selected_school_name', school.name)
         localStorage.setItem('school_uniform_selected_school_favicon', school.favicon_url || '')
+        localStorage.setItem('school_uniform_selected_school_logo_width', String(school.logo_width_px || 240))
+        localStorage.setItem('school_uniform_selected_school_logo_height', String(school.logo_height_px || 64))
         window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
       }
     }
