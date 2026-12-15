@@ -17,6 +17,42 @@ function App() {
   const [customerPage, setCustomerPage] = useState<CustomerPage>('dashboard'),
     [sessionRestoring, setSessionRestoring] = useState(true)
 
+  // Keep the browser tab identity in sync with the active default school.
+  useEffect(() => {
+    let cancelled = false
+    async function applyDefaultSchoolIdentity() {
+      if (!supabase) return
+      const { data, error } = await supabase
+        .from('schools')
+        .select('name,favicon_url')
+        .eq('is_default', true)
+        .eq('status', 'active')
+        .limit(1)
+        .maybeSingle()
+      if (cancelled || error || !data) return
+
+      document.title = data.name || 'School Uniforms'
+      const faviconUrl = data.favicon_url || '/favicon.png'
+      const iconLinks = document.querySelectorAll<HTMLLinkElement>(
+        'link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]',
+      )
+      iconLinks.forEach((link) => {
+        link.href = faviconUrl
+      })
+      if (!document.querySelector('link[rel="icon"]')) {
+        const link = document.createElement('link')
+        link.rel = 'icon'
+        link.href = faviconUrl
+        document.head.appendChild(link)
+      }
+    }
+
+    void applyDefaultSchoolIdentity()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   useEffect(() => {
     if (!supabase) {
       setSessionRestoring(false)
