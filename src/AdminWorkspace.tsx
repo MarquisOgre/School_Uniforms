@@ -2267,7 +2267,11 @@ function Products({
                   <span>Product Main Image</span>
                   <ImagePicker
                     value={editing.image_url || ''}
-                    folder="products"
+                    folder={branchScope?.school.toLowerCase().includes('narayana')
+                      ? 'narayana-products'
+                      : branchScope?.school.toLowerCase().includes('indus')
+                        ? 'indus-products'
+                        : 'products'}
                     alt="Selected product"
                     onChange={(v) => setEditing({ ...editing, image_url: v })}
                   />
@@ -2276,7 +2280,11 @@ function Products({
                   <span>Product Image Gallery</span>
                   <GalleryPicker
                     value={Array.isArray(editing.image_gallery) ? editing.image_gallery : []}
-                    folder="products"
+                    folder={branchScope?.school.toLowerCase().includes('narayana')
+                      ? 'narayana-products'
+                      : branchScope?.school.toLowerCase().includes('indus')
+                        ? 'indus-products'
+                        : 'products'}
                     onChange={(v) => setEditing({ ...editing, image_gallery: v })}
                   />
                 </div>
