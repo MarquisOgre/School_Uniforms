@@ -593,6 +593,7 @@ function Branches() {
         })
 
         const payload = {
+          school_id: String(row.school_id || localStorage.getItem('school_uniform_selected_school') || schools[0]?.id || ''),
           name: String(row.branch_name || row.name || '').trim(),
           code: String(row.code || '').trim(),
           address_line1: String(row.address_line_1 || '').trim() || null,
