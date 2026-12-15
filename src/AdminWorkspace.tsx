@@ -296,6 +296,7 @@ function Schools() {
 
 function Branches() {
   const [branches, setBranches] = useState<any[]>([])
+  const [schools, setSchools] = useState<any[]>([])
   const [editing, setEditing] = useState<any>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -309,8 +310,12 @@ function Branches() {
   const load = async () => {
     if (!supabase) return
     setLoading(true)
-    const result = await dbFrom('branches').select('*').order('name')
+    const [result, schoolResult] = await Promise.all([
+      dbFrom('branches').select('*').order('name'),
+      dbFrom('schools').select('id,name').eq('status','active').order('name'),
+    ])
     setBranches(result.data ?? [])
+    setSchools(schoolResult.data ?? [])
     setError(result.error?.message || '')
     setLoading(false)
   }
@@ -465,6 +470,7 @@ function Branches() {
   const saveBranch = async () => {
     if (!supabase || !editing) return
     const payload = {
+      school_id: editing.school_id || schools[0]?.id || '',
       name: String(editing.name || '').trim(),
       code: String(editing.code || '').trim(),
       address_line1: editing.address_line1 || null,
@@ -475,6 +481,10 @@ function Branches() {
       phone: editing.phone || null,
       email: editing.email || null,
       status: editing.status || 'active',
+    }
+    if (!payload.school_id) {
+      setError('Select a school before creating a branch.')
+      return
     }
     if (!payload.name || !payload.code) {
       setError('Branch Name and Code are required.')
@@ -660,7 +670,7 @@ function Branches() {
           className="primary-button"
           onClick={() => {
             setError('')
-            setEditing({ name: '', code: '', status: 'active' })
+            setEditing({ name: '', code: '', status: 'active', school_id: localStorage.getItem('school_uniform_selected_school') || schools[0]?.id || '' })
           }}
         >
           <Plus size={15} /> Add Branch
@@ -786,6 +796,13 @@ function Branches() {
           onSave={saveBranch}
         >
           <div className="branch-edit-grid branch-edit-grid-2">
+            <Select
+              label="School"
+              value={editing.school_id || ''}
+              options={schools.map((school) => school.id)}
+              labels={Object.fromEntries(schools.map((school) => [school.id, school.name]))}
+              onChange={(v) => setEditing({ ...editing, school_id: v })}
+            />
             <Field
               label="Branch Name"
               value={editing.name}
