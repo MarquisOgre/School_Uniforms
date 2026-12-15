@@ -27,6 +27,9 @@ type SchoolRow = {
   code: string
   logo_url: string | null
   favicon_url: string | null
+  logo_width_px: number | null
+  logo_height_px: number | null
+  is_default: boolean
   status: 'active' | 'inactive' | 'suspended'
   created_at: string
   updated_at: string
