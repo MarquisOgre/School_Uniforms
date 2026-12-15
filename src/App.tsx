@@ -161,9 +161,11 @@ function App() {
           setBranchName(bn)
           setCustomerName(id)
           void (async () => {
-            const { data: auth } = await supabase?.auth.getUser()
-            if (!auth?.user) return
-            const { data: profile } = await supabase
+            const client = supabase
+            if (!client) return
+            const { data: auth } = await client.auth.getUser()
+            if (!auth.user) return
+            const { data: profile } = await client
               .from('profiles')
               .select('full_name,login_id')
               .eq('id', auth.user.id)
