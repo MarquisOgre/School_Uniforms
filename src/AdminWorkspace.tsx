@@ -74,19 +74,24 @@ export default function AdminWorkspace({
   const m = META[module]
   const [ordersSearch, setOrdersSearch] = useState('')
   const [branches, setBranches] = useState<any[]>([])
+  const [schoolNames, setSchoolNames] = useState<Record<string, string>>({})
   const [branchId, setBranchId] = useState<string | null>(null)
 
   useEffect(() => {
     if (!supabase || (module !== 'products' && module !== 'packages')) return
     let cancelled = false
     const loadBranches = async () => {
-      const result = await dbFrom('branches')
-        .select('id,name,code,status')
-        .eq('status', 'active')
-        .order('name')
+      const [result, schoolsResult] = await Promise.all([
+        dbFrom('branches')
+          .select('id,name,code,status,school_id')
+          .eq('status', 'active')
+          .order('name'),
+        dbFrom('schools').select('id,name').eq('status', 'active').order('name'),
+      ])
       if (cancelled) return
       const next = result.data ?? []
       setBranches(next)
+      setSchoolNames(Object.fromEntries((schoolsResult.data ?? []).map((school: any) => [school.id, school.name])))
       const stored = window.localStorage.getItem('admin:selectedBranchId')
       const nextId = next.some((x: any) => x.id === stored) ? stored : next[0]?.id || null
       setBranchId(nextId)
@@ -120,6 +125,24 @@ export default function AdminWorkspace({
               <div>
                 <h1>{m.title}</h1>
               </div>
+              {(module === 'products' || module === 'packages') && (
+                <label className="admin-school-selector" style={{ display: 'flex', alignItems: 'center', gap: 10, marginLeft: 'auto', flexShrink: 0 }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: '#667085', whiteSpace: 'nowrap' }}>School</span>
+                  <select
+                    aria-label={`Select school for ${m.title}`}
+                    value={branchId || ''}
+                    onChange={(event) => handleBranchChange(event.target.value)}
+                    style={{ minWidth: 180, height: 42, padding: '0 34px 0 12px', border: '1px solid #d7d7d7', borderRadius: 9, background: '#fff', color: '#17252b', font: 'inherit' }}
+                  >
+                    {branches.map((branch: any) => {
+                      const schoolName = schoolNames[branch.school_id] || 'School not assigned'
+                      const sameSchoolBranches = branches.filter((item: any) => item.school_id === branch.school_id)
+                      const label = sameSchoolBranches.length > 1 ? `${schoolName} · ${branch.name}` : schoolName
+                      return <option key={branch.id} value={branch.id}>{label}</option>
+                    })}
+                  </select>
+                </label>
+              )}
               {module === 'packages' ? (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
                   <button
