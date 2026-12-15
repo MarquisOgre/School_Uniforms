@@ -957,19 +957,6 @@ export default function HomePage({
     return () => { cancelled = true }
   }, [])
 
-  const changeSchool = (id: string) => {
-    setSelectedSchool(id)
-    setBranch('')
-    setBranches([])
-    sessionStorage.setItem('school_uniform_session_school', id)
-    localStorage.setItem('school_uniform_selected_school', id)
-    const school = schools.find((item) => item.id === id)
-    localStorage.setItem('school_uniform_selected_school_logo', school?.logo_url || '')
-    localStorage.setItem('school_uniform_selected_school_name', school?.name || '')
-    localStorage.setItem('school_uniform_selected_school_favicon', school?.favicon_url || '')
-    window.dispatchEvent(new CustomEvent('school:changed', { detail: school }))
-  }
-
   useEffect(() => {
     const openLogin = () => setShowLogin(true)
     window.addEventListener('open-parent-login', openLogin)
