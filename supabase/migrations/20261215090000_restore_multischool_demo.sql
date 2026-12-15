@@ -44,6 +44,8 @@ CREATE INDEX IF NOT EXISTS idx_branches_school_status
   ON public.branches (school_id, status);
 
 ALTER TABLE public.schools ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.schools TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.schools TO authenticated;
 
 DROP POLICY IF EXISTS schools_active_public_read ON public.schools;
 CREATE POLICY schools_active_public_read
