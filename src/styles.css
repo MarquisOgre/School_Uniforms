@@ -14342,3 +14342,27 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
  .media-library-grid{grid-template-columns:minmax(0,1fr)}
  .primary-button,.secondary-button{min-height:44px}
 }
+
+
+/* Header correction: keep customer profile/logout beside logo, never fixed over content. */
+.global-header-customer,.global-header-customer .global-header-inner{width:100%;max-width:100%;box-sizing:border-box}
+.global-header-customer .global-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.global-header-customer .global-brand{display:flex;align-items:center;flex:1 1 auto;min-width:0;max-width:100%;gap:10px}
+.global-header-customer .global-brand>img{display:block;width:auto!important;height:auto!important;max-width:min(100%,220px)!important;max-height:54px!important;object-fit:contain}
+.global-header-customer .global-brand .customer-header-account-actions{position:static!important;inset:auto!important;display:flex!important;flex:0 0 auto;align-items:center;gap:6px;margin:0!important}
+.global-header-customer .global-brand .customer-header-icon{position:static!important;display:grid!important;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px}
+.global-header-customer .global-header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+@media(max-width:760px){
+ .global-header-customer .global-header-inner{min-height:64px!important;padding:8px 10px!important;gap:6px!important}
+ .global-header-customer .global-brand{gap:5px!important}
+ .global-header-customer .global-brand>img{max-width:min(30vw,132px)!important;max-height:42px!important}
+ .global-header-customer .global-brand .customer-header-account-actions{position:static!important;right:auto!important;top:auto!important;gap:4px!important}
+ .global-header-customer .global-brand .customer-header-icon{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex-basis:34px!important}
+ .global-header-customer .global-header-actions{margin-left:auto!important;gap:4px!important}
+ .global-header-customer .global-header-actions .global-button{min-height:36px;padding:0 8px;font-size:11px}
+}
+@media(max-width:380px){
+ .global-header-customer .global-brand>img{max-width:25vw!important}
+ .global-header-customer .global-brand .customer-header-icon{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;flex-basis:30px!important}
+ .global-header-customer .global-header-actions .global-button{padding:0 6px;font-size:10px}
+}
