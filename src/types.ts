@@ -7,6 +7,7 @@ type Table<Row extends Record<string, unknown>> = {
 
 type BranchRow = {
   id: string
+  school_id: string
   name: string
   code: string
   address_line1: string | null
@@ -16,6 +17,15 @@ type BranchRow = {
   postal_code: string | null
   phone: string | null
   email: string | null
+  status: 'active' | 'inactive' | 'suspended'
+  created_at: string
+  updated_at: string
+}
+type SchoolRow = {
+  id: string
+  name: string
+  code: string
+  logo_url: string | null
   status: 'active' | 'inactive' | 'suspended'
   created_at: string
   updated_at: string
@@ -119,6 +129,7 @@ type PackageItemRow = {
 export type Database = {
   public: {
     Tables: {
+      schools: Table<SchoolRow>
       branches: Table<BranchRow>
       profiles: Table<ProfileRow>
       students: Table<StudentRow>
