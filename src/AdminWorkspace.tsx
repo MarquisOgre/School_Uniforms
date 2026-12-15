@@ -20,6 +20,7 @@ import TaxSettings from './TaxSettings'
 const dbFrom = (table: string): any => (supabase as any)?.from(table)
 
 type ModuleKey =
+  | 'schools'
   | 'branches'
   | 'products'
   | 'packages'
@@ -30,6 +31,7 @@ type ModuleKey =
   | 'settings'
 
 const META: Record<ModuleKey, { title: string }> = {
+  schools: { title: 'Schools' },
   branches: {
     title: 'Branches',
   },
@@ -173,6 +175,8 @@ function ModuleBody({
   branchId?: string | null
 }) {
   switch (module) {
+    case 'schools':
+      return <Schools />
     case 'branches':
       return <Branches />
     case 'products':
@@ -207,6 +211,87 @@ function Loading() {
 }
 function ErrorBox({ text }: { text: string }) {
   return text ? <div className="workspace-error">{text}</div> : null
+}
+
+function Schools() {
+  const [schools, setSchools] = useState<any[]>([])
+  const [name, setName] = useState('')
+  const [code, setCode] = useState('')
+  const [logoUrl, setLogoUrl] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+
+  const load = async () => {
+    const result = await dbFrom('schools').select('id,name,code,logo_url,status,created_at').order('name')
+    if (result.error) setError(result.error.message)
+    else setSchools(result.data ?? [])
+  }
+  useEffect(() => { void load() }, [])
+
+  const createSchool = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setError('')
+    setSuccess('')
+    if (!name.trim() || !code.trim()) {
+      setError('School name and school code are required.')
+      return
+    }
+    setSaving(true)
+    const result = await dbFrom('schools').insert({
+      name: name.trim(),
+      code: code.trim().toUpperCase().replace(/\\s+/g, '-'),
+      logo_url: logoUrl.trim() || null,
+      status: 'active',
+    })
+    setSaving(false)
+    if (result.error) {
+      setError(result.error.message)
+      return
+    }
+    setName('')
+    setCode('')
+    setLogoUrl('')
+    setSuccess('School created successfully.')
+    await load()
+  }
+
+  const toggleStatus = async (school: any) => {
+    const next = school.status === 'active' ? 'inactive' : 'active'
+    const result = await dbFrom('schools').update({ status: next }).eq('id', school.id)
+    if (result.error) setError(result.error.message)
+    else await load()
+  }
+
+  return (
+    <div className="workspace-stack">
+      <Panel>
+        <h2>Add a School</h2>
+        <p>Create a school profile. You can assign its branches from Branch Management.</p>
+        <form onSubmit={(event) => void createSchool(event)} className="workspace-form-grid">
+          <label>School Name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Indus School" /></label>
+          <label>School Code<input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. INDUS" /></label>
+          <label className="workspace-form-wide">School Logo URL<input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" /></label>
+          <div className="workspace-form-wide"><button className="primary-button" disabled={saving}>{saving ? 'Creating...' : <><Plus size={15} /> Create School</>}</button></div>
+        </form>
+        <ErrorBox text={error} />
+        {success && <div className="workspace-success">{success}</div>}
+      </Panel>
+      <Panel>
+        <h2>Registered Schools</h2>
+        {schools.length ? (
+          <div className="workspace-table-wrap"><table className="workspace-table">
+            <thead><tr><th>School</th><th>Code</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>{schools.map((school) => <tr key={school.id}>
+              <td><div style={{display:'flex',alignItems:'center',gap:10}}>{school.logo_url && <img src={school.logo_url} alt="" style={{width:36,height:36,objectFit:'contain'}} />}<strong>{school.name}</strong></div></td>
+              <td>{school.code}</td><td>{school.status}</td>
+              <td><button className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button></td>
+            </tr>)}</tbody>
+          </table></div>
+        ) : <div className="workspace-empty">No schools created yet.</div>}
+      </Panel>
+    </div>
+  )
 }
 
 function Branches() {
