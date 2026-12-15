@@ -36,7 +36,7 @@ export function GlobalHeader({
   branchName,
   userLabel,
 }: GlobalHeaderProps) {
-  const [logo, setLogo] = useState(DEFAULT_LOGO_URL)
+  const [logo, setLogo] = useState(() => localStorage.getItem('school_uniform_selected_school_logo') || DEFAULT_LOGO_URL)
   useEffect(() => {
     const load = () => {
       void loadSiteBranding().then((branding) => {
@@ -50,14 +50,22 @@ export function GlobalHeader({
       if (detail?.logoUrl) setLogo(detail.logoUrl)
       if (detail?.faviconUrl) applySiteFavicon(detail.faviconUrl)
     }
+    const onSchoolChange = (event: Event) => {
+      const school = (event as CustomEvent<{ logo_url?: string }>).detail
+      setLogo(school?.logo_url || DEFAULT_LOGO_URL)
+    }
     window.addEventListener('site-branding:updated', onUpdate)
-    return () => window.removeEventListener('site-branding:updated', onUpdate)
+    window.addEventListener('school:changed', onSchoolChange)
+    return () => {
+      window.removeEventListener('site-branding:updated', onUpdate)
+      window.removeEventListener('school:changed', onSchoolChange)
+    }
   }, [])
   return (
     <header className={`global-header global-header-${portal}`}>
       <div className="global-header-inner">
         <div className="global-brand">
-          <img src="/Narayana-Logo.png" alt="Narayana Schools" />
+          <img src={logo} alt={localStorage.getItem("school_uniform_selected_school_name") || "Selected school"} />
           {portal === 'customer' && (
             <div className="customer-header-account-actions">
               <button
@@ -112,9 +120,17 @@ export function GlobalHeader({
 }
 
 export function GlobalFooter({ portal = 'customer' }: { portal?: 'customer' | 'admin' }) {
-  const [logo, setLogo] = useState(DEFAULT_LOGO_URL)
+  const [logo, setLogo] = useState(() => localStorage.getItem('school_uniform_selected_school_logo') || DEFAULT_LOGO_URL)
   useEffect(() => {
-    void loadSiteBranding().then((branding) => setLogo(branding.logoUrl))
+    void loadSiteBranding().then((branding) => {
+      if (!localStorage.getItem('school_uniform_selected_school_logo')) setLogo(branding.logoUrl)
+    })
+    const onSchoolChange = (event: Event) => {
+      const school = (event as CustomEvent<{ logo_url?: string }>).detail
+      setLogo(school?.logo_url || DEFAULT_LOGO_URL)
+    }
+    window.addEventListener('school:changed', onSchoolChange)
+    return () => window.removeEventListener('school:changed', onSchoolChange)
   }, [])
   return (
     <footer className={`global-footer global-footer-${portal}`}>
