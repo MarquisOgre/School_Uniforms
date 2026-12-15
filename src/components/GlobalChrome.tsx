@@ -136,13 +136,15 @@ export function GlobalHeader({
 
 export function GlobalFooter({ portal = 'customer' }: { portal?: 'customer' | 'admin' }) {
   const [logo, setLogo] = useState(() => localStorage.getItem('school_uniform_selected_school_logo') || DEFAULT_LOGO_URL)
+  const [logoSize, setLogoSize] = useState(() => ({ width: Number(localStorage.getItem('school_uniform_selected_school_logo_width')) || 175, height: Number(localStorage.getItem('school_uniform_selected_school_logo_height')) || 48 }))
   useEffect(() => {
     void loadSiteBranding().then((branding) => {
       if (!localStorage.getItem('school_uniform_selected_school_logo')) setLogo(branding.logoUrl)
     })
     const onSchoolChange = (event: Event) => {
-      const school = (event as CustomEvent<{ logo_url?: string }>).detail
+      const school = (event as CustomEvent<{ logo_url?: string; logo_width_px?: number; logo_height_px?: number }>).detail
       setLogo(school?.logo_url || DEFAULT_LOGO_URL)
+      setLogoSize({ width: school?.logo_width_px || 175, height: school?.logo_height_px || 48 })
     }
     window.addEventListener('school:changed', onSchoolChange)
     return () => window.removeEventListener('school:changed', onSchoolChange)
@@ -151,7 +153,7 @@ export function GlobalFooter({ portal = 'customer' }: { portal?: 'customer' | 'a
     <footer className={`global-footer global-footer-${portal}`}>
       <div className="global-footer-inner">
         <div>
-          <img src={logo} alt="Artisan" />
+          <img src={logo} alt="Selected school" style={{ width: `${logoSize.width}px`, height: `${logoSize.height}px`, maxHeight: 'none', objectFit: 'contain' }} />
           <p>School uniforms, made simple.</p>
         </div>
         <div className="global-footer-meta">
