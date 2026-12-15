@@ -272,31 +272,82 @@ function Schools() {
   }
 
   return (
-    <div className="workspace-stack">
+    <div className="schools-admin-page">
+      <div className="schools-page-intro">
+        <div>
+          <span className="schools-eyebrow">SCHOOL DIRECTORY</span>
+          <h2>Schools</h2>
+          <p>Manage school profiles, branding and browser identity. Branches can be assigned from Branch Management.</p>
+        </div>
+        <div className="schools-count"><strong>{schools.length}</strong><span>Registered {schools.length === 1 ? 'school' : 'schools'}</span></div>
+      </div>
+
       <Panel>
-        <h2>{editingSchoolId ? 'Edit School Branding' : 'Add a School'}</h2>
-        <p>Create a school profile. You can assign its branches from Branch Management.</p>
-        <form onSubmit={(event) => void createSchool(event)} className="workspace-form-grid">
-          <label>School Name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Indus School" /></label>
-          <label>School Code<input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. INDUS" /></label>
-          <label>School Logo URL<input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" /></label>
-          <label>School Favicon URL<input value={faviconUrl} onChange={(event) => setFaviconUrl(event.target.value)} placeholder="https://... or /favicon.ico" /></label>
-          <div className="workspace-form-wide" style={{display:'flex',gap:10}}><button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save School' : <><Plus size={15} /> Create School</>}</button>{editingSchoolId && <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(null); setName(''); setCode(''); setLogoUrl(''); setFaviconUrl('') }}>Cancel</button>}</div>
+        <div className="schools-section-heading">
+          <div>
+            <h2>{editingSchoolId ? 'Edit School Branding' : 'Add a School'}</h2>
+            <p>{editingSchoolId ? 'Update the school profile and visual identity.' : 'Create a school profile with its own logo and favicon.'}</p>
+          </div>
+        </div>
+        <form onSubmit={(event) => void createSchool(event)} className="schools-form">
+          <label className="schools-form-field">
+            <span>School Name <em>*</em></span>
+            <input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Indus School" required />
+          </label>
+          <label className="schools-form-field">
+            <span>School Code <em>*</em></span>
+            <input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. INDUS" required />
+          </label>
+          <label className="schools-form-field">
+            <span>School Logo URL</span>
+            <input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" />
+            <small>Used in the website header and parent login.</small>
+          </label>
+          <label className="schools-form-field">
+            <span>School Favicon URL</span>
+            <input value={faviconUrl} onChange={(event) => setFaviconUrl(event.target.value)} placeholder="https://... or /favicon.ico" />
+            <small>Used as the browser tab icon when this school is selected.</small>
+          </label>
+          <div className="schools-form-actions">
+            <button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save Changes' : <><Plus size={16} /> Create School</>}</button>
+            {editingSchoolId && <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(null); setName(''); setCode(''); setLogoUrl(''); setFaviconUrl('') }}>Cancel Edit</button>}
+          </div>
         </form>
         <ErrorBox text={error} />
         {success && <div className="workspace-success">{success}</div>}
       </Panel>
+
       <Panel>
-        <h2>Registered Schools</h2>
+        <div className="schools-section-heading schools-list-heading">
+          <div>
+            <h2>Registered Schools</h2>
+            <p>School profiles currently available in your store.</p>
+          </div>
+          <span className="schools-list-count">{schools.length} total</span>
+        </div>
         {schools.length ? (
-          <div className="workspace-table-wrap"><table className="workspace-table">
-            <thead><tr><th>School</th><th>Code</th><th>Favicon</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>{schools.map((school) => <tr key={school.id}>
-              <td><div style={{display:'flex',alignItems:'center',gap:10}}>{school.logo_url && <img src={school.logo_url} alt="" style={{width:36,height:36,objectFit:'contain'}} />}<strong>{school.name}</strong></div></td>
-              <td>{school.code}</td><td>{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" style={{width:24,height:24,objectFit:'contain'}} /> : '—'}</td><td>{school.status}</td>
-              <td><div style={{display:'flex',gap:8}}><button className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || '') }}>Edit</button><button className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button></div></td>
-            </tr>)}</tbody>
-          </table></div>
+          <div className="schools-table-wrap">
+            <table className="schools-table">
+              <thead><tr><th>School</th><th>School Code</th><th>Favicon</th><th>Status</th><th className="schools-actions-column">Actions</th></tr></thead>
+              <tbody>{schools.map((school) => (
+                <tr key={school.id}>
+                  <td>
+                    <div className="schools-school-cell">
+                      <div className="schools-logo-preview">{school.logo_url ? <img src={school.logo_url} alt="" /> : <Building2 size={21} />}</div>
+                      <div><strong>{school.name}</strong><small>{school.code}</small></div>
+                    </div>
+                  </td>
+                  <td><span className="schools-code">{school.code}</span></td>
+                  <td><div className="schools-favicon-preview">{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" /> : <span>Not set</span>}</div></td>
+                  <td><span className={`schools-status ${school.status === 'active' ? 'is-active' : 'is-inactive'}`}>{school.status === 'active' ? 'Active' : 'Inactive'}</span></td>
+                  <td><div className="schools-row-actions">
+                    <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || ''); setSuccess(''); setError('') }}>Edit</button>
+                    <button type="button" className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button>
+                  </div></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
         ) : <div className="workspace-empty">No schools created yet.</div>}
       </Panel>
     </div>
