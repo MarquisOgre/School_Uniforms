@@ -14452,3 +14452,141 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     padding-bottom: 112px;
   }
 }
+
+
+/* ===== Final mobile corrections for customer portal (Dec 2026) =====
+   Keep customer navigation fully visible and make package cards compact.
+   These rules intentionally come last to win over legacy responsive overrides. */
+@media (max-width: 760px) {
+  .portal .sidebar {
+    padding: 10px 12px !important;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .portal .sidebar nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .portal .sidebar nav button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: auto !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    text-align: center !important;
+    padding: 8px 7px !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+  }
+  .portal .sidebar nav button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .portal .portal-header {
+    padding: 16px 14px 12px !important;
+  }
+  .portal .portal-header .header-user {
+    display: none !important;
+  }
+  .portal .customer-page-frame-content,
+  .portal .portal-content {
+    padding: 14px 12px 120px !important;
+  }
+  .portal .catalog-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  .portal .catalog-grid .product-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .portal .catalog-grid .product-image,
+  .portal .catalog-grid .product-image-button {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: clamp(210px, 54vw, 270px) !important;
+    min-height: 210px !important;
+    max-height: 270px !important;
+    padding: 8px !important;
+    overflow: hidden !important;
+  }
+  .portal .catalog-grid .product-image img,
+  .portal .catalog-grid .product-image-button img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .portal .catalog-grid .product-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    padding: 14px !important;
+    min-width: 0 !important;
+  }
+  .portal .catalog-grid .product-copy > p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  .portal .catalog-grid .product-copy h3 {
+    margin: 0 !important;
+    font-size: clamp(20px, 5.5vw, 25px) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .portal .catalog-grid .price-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 7px 12px !important;
+  }
+  .portal .catalog-grid .product-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+  .portal .catalog-grid .product-actions button {
+    min-height: 46px !important;
+    flex: 1 1 140px !important;
+    min-width: 0 !important;
+  }
+  .portal .floating-chat-button {
+    right: 14px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 18px) !important;
+    z-index: 40 !important;
+  }
+  .portal .chat-widget {
+    right: 10px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 78px) !important;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .portal .sidebar nav button {
+    font-size: 11px !important;
+    min-height: 40px !important;
+  }
+  .portal .catalog-grid .product-image,
+  .portal .catalog-grid .product-image-button {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+  }
+  .portal .catalog-grid .product-copy {
+    padding: 12px !important;
+  }
+}
