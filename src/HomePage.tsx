@@ -1004,7 +1004,7 @@ export default function HomePage({
     setLoggingIn(true)
     setError('')
     const { data, error } = await client.functions.invoke('student-parent-login', {
-      body: { branch_id: branch, login_id: parentId.trim(), password },
+      body: { school_id: selectedSchool, branch_id: branch, login_id: parentId.trim(), password },
     })
     if (error || !data?.session) {
       setError(data?.error ?? 'Invalid branch, Parent ID, or password.')
