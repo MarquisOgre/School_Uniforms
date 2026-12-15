@@ -27,6 +27,7 @@ const EnterpriseCommerce = lazy(() => import('./EnterpriseCommerce'))
 
 type AdminTool =
   | 'home'
+  | 'schools'
   | 'branches'
   | 'products'
   | 'packages'
@@ -47,6 +48,7 @@ const ADMIN_NAV: Array<{
   icon: React.ComponentType<{ size?: number }>
 }> = [
   { key: 'home', label: 'Homepage', icon: Home },
+  { key: 'schools', label: 'Schools', icon: Building2 },
   { key: 'branches', label: 'Branches', icon: Building2 },
   { key: 'products', label: 'Products', icon: ShoppingBag },
   { key: 'packages', label: 'Uniform Packages', icon: Package },
