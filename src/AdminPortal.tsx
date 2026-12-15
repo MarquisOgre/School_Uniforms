@@ -509,6 +509,7 @@ function AdminPortal({ onBack }: { onBack: () => void }) {
   const adminPathForTool = (value: AdminTool) => {
     const paths: Record<AdminTool, string> = {
       home: '/admin/homepage',
+      schools: '/admin/schools',
       branches: '/admin/branches',
       products: '/admin/products',
       packages: '/admin/uniform-packages',
@@ -528,7 +529,8 @@ function AdminPortal({ onBack }: { onBack: () => void }) {
 
   const adminToolFromPath = (path: string): AdminTool => {
     if (path === '/admin/homepage') return 'home'
-    if (path === '/admin/branches' || path === '/admin/schools') return 'branches'
+    if (path === '/admin/schools') return 'schools'
+    if (path === '/admin/branches') return 'branches'
     if (path === '/admin/products' || path.startsWith('/admin/products/edit/')) return 'products'
     if (path === '/admin/uniform-packages' || path.startsWith('/admin/uniform-packages/edit/'))
       return 'packages'
