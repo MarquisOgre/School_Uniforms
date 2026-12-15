@@ -220,13 +220,15 @@ function Schools() {
   const [code, setCode] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
   const [faviconUrl, setFaviconUrl] = useState('')
+  const [logoWidth, setLogoWidth] = useState('240')
+  const [logoHeight, setLogoHeight] = useState('64')
   const [editingSchoolId, setEditingSchoolId] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
   const load = async () => {
-    const result = await dbFrom('schools').select('id,name,code,logo_url,favicon_url,status,is_default,created_at').order('name')
+    const result = await dbFrom('schools').select('id,name,code,logo_url,favicon_url,logo_width_px,logo_height_px,status,is_default,created_at').order('name')
     if (result.error) setError(result.error.message)
     else setSchools(result.data ?? [])
   }
@@ -246,6 +248,8 @@ function Schools() {
       code: code.trim().toUpperCase().replace(/\s+/g, '-'),
       logo_url: logoUrl.trim() || null,
       favicon_url: faviconUrl.trim() || null,
+      logo_width_px: Number(logoWidth) || 240,
+      logo_height_px: Number(logoHeight) || 64,
       status: 'active',
     }
     const result = editingSchoolId
@@ -260,6 +264,8 @@ function Schools() {
     setCode('')
     setLogoUrl('')
     setFaviconUrl('')
+    setLogoWidth('240')
+    setLogoHeight('64')
     setEditingSchoolId(null)
     setSuccess(editingSchoolId ? 'School branding updated successfully.' : 'School created successfully.')
     await load()
@@ -326,9 +332,19 @@ function Schools() {
             <input value={faviconUrl} onChange={(event) => setFaviconUrl(event.target.value)} placeholder="https://... or /favicon.ico" />
             <small>Used as the browser tab icon when this school is selected.</small>
           </label>
+          <label className="schools-form-field">
+            <span>Logo Width (px)</span>
+            <input type="number" min="40" max="600" value={logoWidth} onChange={(event) => setLogoWidth(event.target.value)} />
+            <small>Controls this school's logo width independently.</small>
+          </label>
+          <label className="schools-form-field">
+            <span>Logo Height (px)</span>
+            <input type="number" min="20" max="240" value={logoHeight} onChange={(event) => setLogoHeight(event.target.value)} />
+            <small>Controls this school's logo height independently.</small>
+          </label>
           <div className="schools-form-actions">
             <button className="primary-button" disabled={saving}>{saving ? 'Saving...' : editingSchoolId ? 'Save Changes' : <><Plus size={16} /> Create School</>}</button>
-            {editingSchoolId && <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(null); setName(''); setCode(''); setLogoUrl(''); setFaviconUrl('') }}>Cancel Edit</button>}
+            {editingSchoolId && <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(null); setName(''); setCode(''); setLogoUrl(''); setFaviconUrl(''); setLogoWidth('240'); setLogoHeight('64') }}>Cancel Edit</button>}
           </div>
         </form>
         <ErrorBox text={error} />
@@ -359,7 +375,7 @@ function Schools() {
                   <td><div className="schools-favicon-preview">{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" /> : <span>Not set</span>}</div></td>
                   <td><span className={`schools-status ${school.status === 'active' ? 'is-active' : 'is-inactive'}`}>{school.status === 'active' ? 'Active' : 'Inactive'}</span>{school.is_default && <span className="schools-default-badge">Default</span>}</td>
                   <td><div className="schools-row-actions">
-                    <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || ''); setSuccess(''); setError('') }}>Edit</button>
+                    <button type="button" className="secondary-button" onClick={() => { setEditingSchoolId(school.id); setName(school.name); setCode(school.code); setLogoUrl(school.logo_url || ''); setFaviconUrl(school.favicon_url || ''); setLogoWidth(String(school.logo_width_px || 240)); setLogoHeight(String(school.logo_height_px || 64)); setSuccess(''); setError('') }}>Edit</button>
                     {!school.is_default && school.status === 'active' && <button type="button" className="secondary-button" onClick={() => void setDefaultSchool(school)}>Set as Default</button>}
                     <button type="button" className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button>
                   </div></td>
