@@ -218,12 +218,13 @@ function Schools() {
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
+  const [faviconUrl, setFaviconUrl] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
   const load = async () => {
-    const result = await dbFrom('schools').select('id,name,code,logo_url,status,created_at').order('name')
+    const result = await dbFrom('schools').select('id,name,code,logo_url,favicon_url,status,created_at').order('name')
     if (result.error) setError(result.error.message)
     else setSchools(result.data ?? [])
   }
@@ -242,6 +243,7 @@ function Schools() {
       name: name.trim(),
       code: code.trim().toUpperCase().replace(/\s+/g, '-'),
       logo_url: logoUrl.trim() || null,
+      favicon_url: faviconUrl.trim() || null,
       status: 'active',
     })
     setSaving(false)
@@ -252,6 +254,7 @@ function Schools() {
     setName('')
     setCode('')
     setLogoUrl('')
+    setFaviconUrl('')
     setSuccess('School created successfully.')
     await load()
   }
@@ -271,7 +274,8 @@ function Schools() {
         <form onSubmit={(event) => void createSchool(event)} className="workspace-form-grid">
           <label>School Name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Indus School" /></label>
           <label>School Code<input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. INDUS" /></label>
-          <label className="workspace-form-wide">School Logo URL<input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" /></label>
+          <label>School Logo URL<input value={logoUrl} onChange={(event) => setLogoUrl(event.target.value)} placeholder="https://... or /school-logo.png" /></label>
+          <label>School Favicon URL<input value={faviconUrl} onChange={(event) => setFaviconUrl(event.target.value)} placeholder="https://... or /favicon.ico" /></label>
           <div className="workspace-form-wide"><button className="primary-button" disabled={saving}>{saving ? 'Creating...' : <><Plus size={15} /> Create School</>}</button></div>
         </form>
         <ErrorBox text={error} />
@@ -281,10 +285,10 @@ function Schools() {
         <h2>Registered Schools</h2>
         {schools.length ? (
           <div className="workspace-table-wrap"><table className="workspace-table">
-            <thead><tr><th>School</th><th>Code</th><th>Status</th><th>Action</th></tr></thead>
+            <thead><tr><th>School</th><th>Code</th><th>Favicon</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>{schools.map((school) => <tr key={school.id}>
               <td><div style={{display:'flex',alignItems:'center',gap:10}}>{school.logo_url && <img src={school.logo_url} alt="" style={{width:36,height:36,objectFit:'contain'}} />}<strong>{school.name}</strong></div></td>
-              <td>{school.code}</td><td>{school.status}</td>
+              <td>{school.code}</td><td>{school.favicon_url ? <img src={school.favicon_url} alt="Favicon" style={{width:24,height:24,objectFit:'contain'}} /> : '—'}</td><td>{school.status}</td>
               <td><button className="secondary-button" onClick={() => void toggleStatus(school)}>{school.status === 'active' ? 'Deactivate' : 'Activate'}</button></td>
             </tr>)}</tbody>
           </table></div>
