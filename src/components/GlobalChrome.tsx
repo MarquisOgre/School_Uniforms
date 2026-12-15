@@ -37,6 +37,7 @@ export function GlobalHeader({
   userLabel,
 }: GlobalHeaderProps) {
   const [logo, setLogo] = useState(() => localStorage.getItem('school_uniform_selected_school_logo') || DEFAULT_LOGO_URL)
+  const [logoSize, setLogoSize] = useState(() => ({ width: Number(localStorage.getItem('school_uniform_selected_school_logo_width')) || 175, height: Number(localStorage.getItem('school_uniform_selected_school_logo_height')) || 48 }))
   useEffect(() => {
     const savedFavicon = localStorage.getItem('school_uniform_selected_school_favicon')
     const savedSchoolName = localStorage.getItem('school_uniform_selected_school_name')
@@ -55,8 +56,12 @@ export function GlobalHeader({
       if (detail?.faviconUrl && !localStorage.getItem('school_uniform_selected_school_favicon')) applySiteFavicon(detail.faviconUrl)
     }
     const onSchoolChange = (event: Event) => {
-      const school = (event as CustomEvent<{ name?: string; logo_url?: string; favicon_url?: string }>).detail
+      const school = (event as CustomEvent<{ name?: string; logo_url?: string; favicon_url?: string; logo_width_px?: number; logo_height_px?: number }>).detail
       setLogo(school?.logo_url || DEFAULT_LOGO_URL)
+      const nextSize = { width: school?.logo_width_px || 175, height: school?.logo_height_px || 48 }
+      setLogoSize(nextSize)
+      localStorage.setItem('school_uniform_selected_school_logo_width', String(nextSize.width))
+      localStorage.setItem('school_uniform_selected_school_logo_height', String(nextSize.height))
       if (school?.name) {
         localStorage.setItem('school_uniform_selected_school_name', school.name)
         document.title = school.name
@@ -75,7 +80,7 @@ export function GlobalHeader({
     <header className={`global-header global-header-${portal}`}>
       <div className="global-header-inner">
         <div className="global-brand">
-          <img src={logo} alt={localStorage.getItem("school_uniform_selected_school_name") || "Selected school"} />
+          <img src={logo} alt={localStorage.getItem("school_uniform_selected_school_name") || "Selected school"} style={{ width: `${logoSize.width}px`, height: `${logoSize.height}px`, maxHeight: 'none', objectFit: 'contain' }} />
           {portal === 'customer' && (
             <div className="customer-header-account-actions">
               <button
