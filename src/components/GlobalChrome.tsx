@@ -55,7 +55,7 @@ export function GlobalHeader({
       if (detail?.faviconUrl && !localStorage.getItem('school_uniform_selected_school_favicon')) applySiteFavicon(detail.faviconUrl)
     }
     const onSchoolChange = (event: Event) => {
-      const school = (event as CustomEvent<{ logo_url?: string; favicon_url?: string }>).detail
+      const school = (event as CustomEvent<{ name?: string; logo_url?: string; favicon_url?: string }>).detail
       setLogo(school?.logo_url || DEFAULT_LOGO_URL)
       if (school?.name) {
         localStorage.setItem('school_uniform_selected_school_name', school.name)
