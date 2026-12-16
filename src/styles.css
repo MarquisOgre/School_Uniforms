@@ -15130,3 +15130,58 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
   overflow-wrap: anywhere;
   line-height: 1.4;
 }
+
+
+/* ===== Site-wide copyright footer =====
+   Rendered by App.tsx on public, parent and administrator routes. */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.global-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  margin-top: auto !important;
+  padding: 18px 24px !important;
+  box-sizing: border-box !important;
+  background: #172a30 !important;
+  color: #bfc9c6 !important;
+  border-top: 1px solid #304248 !important;
+}
+.global-footer-inner {
+  width: 100% !important;
+  max-width: 1536px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.global-footer-copyright {
+  margin: 0 !important;
+  color: #c2cecb !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  font-weight: 500 !important;
+  letter-spacing: .01em !important;
+}
+@media (max-width: 760px) {
+  .global-footer {
+    min-height: 68px !important;
+    padding: 16px 14px !important;
+  }
+  .global-footer-copyright {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+  }
+}
+@media (max-width: 420px) {
+  .global-footer-copyright {
+    font-size: 12px !important;
+  }
+}
