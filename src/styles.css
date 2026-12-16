@@ -14950,3 +14950,53 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     font-size: 13px !important;
   }
 }
+
+
+/* ===== Product card garment images: show the complete item without cropping =====
+   Give the image its own predictable frame and contain the complete source image.
+   This overrides older fixed-height/cover rules that could cut off garment edges. */
+.portal .catalog-grid .product-image,
+.portal .catalog-grid .product-image-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 300px !important;
+  min-height: 300px !important;
+  max-height: 300px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+.portal .catalog-grid .product-image img,
+.portal .catalog-grid .product-image-button img {
+  position: static !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  .portal .catalog-grid .product-image,
+  .portal .catalog-grid .product-image-button {
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+  }
+}
+@media (max-width: 420px) {
+  .portal .catalog-grid .product-image,
+  .portal .catalog-grid .product-image-button {
+    height: 240px !important;
+    min-height: 240px !important;
+    max-height: 240px !important;
+  }
+}
