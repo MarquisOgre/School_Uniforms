@@ -15144,9 +15144,9 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
   align-items: center !important;
   justify-content: center !important;
   width: 100% !important;
-  min-height: 72px !important;
+  min-height: 48px !important;
   margin-top: auto !important;
-  padding: 18px 24px !important;
+  padding: 9px 20px !important;
   box-sizing: border-box !important;
   background: #172a30 !important;
   color: #bfc9c6 !important;
@@ -15172,8 +15172,8 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
 }
 @media (max-width: 760px) {
   .global-footer {
-    min-height: 68px !important;
-    padding: 16px 14px !important;
+    min-height: 46px !important;
+    padding: 8px 12px !important;
   }
   .global-footer-copyright {
     font-size: 13px !important;
