@@ -15202,3 +15202,31 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     min-height: calc(100vh - 68px) !important;
   }
 }
+
+
+/* Compact shared copyright footer: 40px bar with consistent 13px text. */
+.global-footer {
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 5px 16px !important;
+}
+.global-footer-copyright {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 760px) {
+  .global-footer {
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+  }
+  .global-footer-copyright {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+}
+@media (max-width: 420px) {
+  .global-footer-copyright {
+    font-size: 13px !important;
+  }
+}
