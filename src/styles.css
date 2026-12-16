@@ -14692,3 +14692,50 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     font-size: 13px;
   }
 }
+
+
+/* Final logo sizing: preserve the uploaded logo's natural aspect ratio.
+   Avoid forcing the square-ish logo artwork into a short 281x75 box. */
+.exact-header {
+  min-height: 132px !important;
+  height: auto !important;
+}
+.exact-header .store-header-inner {
+  min-height: 132px;
+  align-items: center;
+}
+.exact-header .brand-button {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 30%;
+}
+.exact-header .brand-logo {
+  display: block;
+  width: 190px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+.exact-footer .footer-brand .brand-logo {
+  display: block;
+  width: 220px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .exact-header,
+  .exact-header .store-header-inner {
+    min-height: 104px !important;
+  }
+  .exact-header .brand-button { max-width: 55%; }
+  .exact-header .brand-logo {
+    width: 145px !important;
+    max-width: 100% !important;
+  }
+  .exact-footer .footer-brand .brand-logo {
+    width: 190px !important;
+  }
+}
