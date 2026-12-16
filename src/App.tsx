@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import { GlobalFooter } from './components/GlobalChrome'
 import HomePage from './HomePage'
 import type { CustomerPage } from './AppPortal'
 const AppPortal = lazy(() => import('./AppPortal'))
@@ -168,6 +169,7 @@ function App() {
             }}
           />
           <ChatWidget branchId={branch} studentId={studentId} />
+          <GlobalFooter portal="customer" />
         </>
       </Suspense>
     )
@@ -180,12 +182,15 @@ function App() {
           </div>
         }
       >
-        <AdminPortal
-          onBack={() => {
-            window.history.replaceState({}, '', '/')
-            setMode('home')
-          }}
-        />
+        <>
+          <AdminPortal
+            onBack={() => {
+              window.history.replaceState({}, '', '/')
+              setMode('home')
+            }}
+          />
+          <GlobalFooter portal="admin" />
+        </>
       </Suspense>
     )
   return (
@@ -230,6 +235,7 @@ function App() {
       <Suspense fallback={null}>
         <ChatWidget />
       </Suspense>
+      <GlobalFooter portal="customer" />
     </>
   )
 }
