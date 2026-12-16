@@ -15230,3 +15230,17 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     font-size: 13px !important;
   }
 }
+
+
+/* Reduce vertical whitespace around the main public footer content. */
+.exact-footer {
+  padding-top: 18px !important;
+  padding-bottom: 12px !important;
+}
+@media (max-width: 760px) {
+  .store-footer.exact-footer,
+  .exact-footer {
+    padding-top: 14px !important;
+    padding-bottom: 10px !important;
+  }
+}
