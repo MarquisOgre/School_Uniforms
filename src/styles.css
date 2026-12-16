@@ -14590,3 +14590,50 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     padding: 12px !important;
   }
 }
+
+
+/* ===== Desktop hero restoration after mobile responsiveness pass =====
+   The responsive width/height rules must not constrain the desktop hero.
+   Preserve the original wide split layout on desktop; stack only on phones. */
+.exact-home .exact-hero {
+  width: 100%;
+  max-width: 1536px;
+  min-height: 437px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+}
+.exact-home .exact-hero-image {
+  width: 100%;
+  min-width: 0;
+  min-height: 437px;
+  height: 100%;
+}
+.exact-home .exact-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 437px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .exact-home .exact-hero {
+    width: calc(100% - 2 * var(--mobile-gutter));
+    max-width: none;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exact-home .exact-hero-image {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+  }
+  .exact-home .exact-hero-image img {
+    width: 100%;
+    height: clamp(240px, 72vw, 440px);
+    min-height: 0;
+    max-height: 58vh;
+    object-fit: cover;
+  }
+}
