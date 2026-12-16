@@ -14739,3 +14739,50 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     width: 190px !important;
   }
 }
+
+
+/* Compact public header: keep the school logo readable without enlarging the navbar. */
+.exact-header {
+  height: 96px !important;
+  min-height: 96px !important;
+}
+.exact-header .store-header-inner {
+  height: 96px !important;
+  min-height: 96px !important;
+  padding-block: 6px !important;
+  align-items: center !important;
+}
+.exact-header .brand-button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 24%;
+  flex: 0 0 auto;
+}
+.exact-header .brand-logo {
+  width: 140px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 84px !important;
+  object-fit: contain !important;
+}
+.exact-header nav a {
+  padding-block: 16px !important;
+}
+@media (max-width: 760px) {
+  .exact-header {
+    height: 76px !important;
+    min-height: 76px !important;
+  }
+  .exact-header .store-header-inner {
+    height: 76px !important;
+    min-height: 76px !important;
+    padding-block: 5px !important;
+  }
+  .exact-header .brand-button {
+    max-width: 48%;
+  }
+  .exact-header .brand-logo {
+    width: 112px !important;
+    max-height: 66px !important;
+  }
+}
