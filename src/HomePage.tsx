@@ -130,8 +130,8 @@ export const DEFAULT_HOME: any = {
     shopTitle: 'Shop',
     helpTitle: 'Help',
     informationTitle: 'Information',
-    copyright: '© 2026 Artisan. All rights reserved.',
-    credit: 'Developed with ❤️ by Avantro Technologies.',
+    copyright: `© ${new Date().getFullYear()} Artisan Apparels. All rights reserved.`,
+    credit: 'Developed by Aventro Technologies.',
     secondary: 'School-specific shopping • Secure access',
   },
 }
@@ -497,7 +497,7 @@ function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; sc
           </div>
           <div className="footer-bottom">
             <span>
-              {home.footer.copyright} • {home.footer.credit}
+              © {new Date().getFullYear()} Artisan Apparels. All rights reserved. • Developed by Aventro Technologies.
             </span>
             <span>{home.footer.secondary}</span>
           </div>
@@ -679,7 +679,7 @@ function PublicPage({
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Artisan. All rights reserved. • Developed by Dexorzo Creations.</span>
+          <span>© {new Date().getFullYear()} Artisan Apparels. All rights reserved. • Developed by Aventro Technologies.</span>
           <span>School-specific shopping • Secure access</span>
         </div>
       </footer>
