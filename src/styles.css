@@ -15281,3 +15281,30 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     font-size: 14px !important;
   }
 }
+
+
+/* Final footer cleanup: prevent a cream strip below the footer and use 13px menu links. */
+html,
+body,
+#root {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+body {
+  margin: 0 !important;
+}
+#root {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.global-footer {
+  margin-bottom: 0 !important;
+}
+.exact-footer .footer-nav a {
+  font-size: 13px !important;
+}
+@media (max-width: 760px) {
+  .exact-footer .footer-nav a {
+    font-size: 13px !important;
+  }
+}
