@@ -14648,3 +14648,47 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
   text-wrap: balance;
   line-height: 1.08;
 }
+
+
+/* ===== Improve school logo readability in the public header and footer ===== */
+.exact-header {
+  min-height: 82px;
+  height: auto;
+}
+.exact-header .brand-logo {
+  width: clamp(230px, 17vw, 300px) !important;
+  max-width: min(42vw, 300px) !important;
+  height: auto !important;
+  max-height: 78px !important;
+  object-fit: contain;
+}
+.exact-footer .footer-brand .brand-logo {
+  width: clamp(210px, 16vw, 245px) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 88px !important;
+  object-fit: contain;
+}
+.exact-footer .footer-brand p {
+  max-width: 310px;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .exact-header {
+    min-height: 72px;
+  }
+  .exact-header .brand-logo {
+    width: min(210px, 52vw) !important;
+    max-width: 52vw !important;
+    max-height: 64px !important;
+  }
+  .exact-footer .footer-brand .brand-logo {
+    width: min(225px, 68vw) !important;
+    max-height: 82px !important;
+  }
+  .exact-footer .footer-brand p {
+    max-width: 320px;
+    font-size: 13px;
+  }
+}
