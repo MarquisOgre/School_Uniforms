@@ -15102,3 +15102,31 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     min-height: 36px !important;
   }
 }
+
+
+/* Promotion stat uses the same icon/content columns as other dashboard stats.
+   Explicitly place the description in the content column so it cannot collapse
+   into the narrow icon column created by the generic .stat grid. */
+.dashboard-stats-grid .promotion-stat {
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  align-items: start;
+}
+.dashboard-stats-grid .promotion-stat > div {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+.dashboard-stats-grid .promotion-stat > span,
+.dashboard-stats-grid .promotion-stat > strong,
+.dashboard-stats-grid .promotion-stat > small {
+  grid-column: 2;
+  min-width: 0;
+}
+.dashboard-stats-grid .promotion-stat > span { grid-row: 1; }
+.dashboard-stats-grid .promotion-stat > strong { grid-row: 2; }
+.dashboard-stats-grid .promotion-stat > small {
+  grid-row: 3;
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
