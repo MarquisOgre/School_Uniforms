@@ -14786,3 +14786,149 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     max-height: 66px !important;
   }
 }
+
+
+/* ===== Unified three-slide homepage hero layout =====
+   All slides share one text column, one image frame and consistent vertical rhythm.
+   Only each slide's copy, theme colour and source image change. */
+@media (min-width: 901px) {
+  .exact-home .exact-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr) !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 1536px !important;
+    height: clamp(460px, 38vw, 620px) !important;
+    min-height: 0 !important;
+    margin-inline: auto !important;
+    overflow: hidden !important;
+  }
+
+  .exact-home .exact-hero-copy {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: clamp(34px, 4vw, 64px) clamp(24px, 4vw, 64px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+
+  .exact-home .exact-hero-copy h1 {
+    width: 100%;
+    min-height: 2.88em;
+    margin: 0 0 16px !important;
+    font-size: clamp(44px, 4.1vw, 68px) !important;
+    line-height: .96 !important;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+
+  .exact-home .exact-hero-copy > p:not(.eyebrow) {
+    min-height: 4.35em;
+    max-width: 430px;
+    line-height: 1.45 !important;
+  }
+
+  .exact-home .exact-hero-actions {
+    margin-top: 20px !important;
+    gap: 12px !important;
+    flex-wrap: wrap;
+  }
+
+  .exact-home .exact-slider-controls {
+    margin-top: 20px !important;
+  }
+
+  .exact-home .exact-hero-image {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .exact-home .exact-hero-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+
+/* Tablet and mobile: same stacked composition and a consistent image frame. */
+@media (max-width: 900px) {
+  .exact-home .exact-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+  }
+
+  .exact-home .exact-hero-copy {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: clamp(30px, 5vw, 48px) clamp(22px, 5vw, 56px) !important;
+  }
+
+  .exact-home .exact-hero-copy h1 {
+    min-height: 0 !important;
+    font-size: clamp(40px, 6vw, 58px) !important;
+    line-height: .98 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .exact-home .exact-hero-copy > p:not(.eyebrow) {
+    min-height: 0 !important;
+    max-width: 560px;
+  }
+
+  .exact-home .exact-hero-image {
+    width: 100% !important;
+    height: clamp(300px, 58vw, 520px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .exact-home .exact-hero-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .exact-home .exact-hero-image {
+    height: clamp(240px, 72vw, 380px) !important;
+  }
+
+  .exact-home .exact-hero-copy {
+    padding: 30px 20px !important;
+  }
+
+  .exact-home .exact-hero-copy h1 {
+    font-size: clamp(38px, 10vw, 48px) !important;
+  }
+
+  .exact-home .exact-hero-actions {
+    gap: 10px !important;
+    flex-wrap: wrap;
+  }
+
+  .exact-home .exact-slider-controls {
+    margin-top: 18px !important;
+  }
+}
