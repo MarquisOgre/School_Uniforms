@@ -227,7 +227,7 @@ function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; sc
       <header className="store-header exact-header">
         <div className="store-header-inner">
           <button className="brand-button" onClick={() => go('home')} aria-label="Go to home">
-            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School Uniforms"} style={{ width: activeSchool?.logo_width_px ? `${activeSchool.logo_width_px}px` : undefined, height: activeSchool?.logo_height_px ? `${activeSchool.logo_height_px}px` : undefined, maxHeight: 'none', objectFit: 'contain' }} />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School Uniforms"} />
           </button>
           <nav className={menu ? 'nav-open' : ''}>
             <a className="active" onClick={() => go('home')}>
@@ -473,7 +473,7 @@ function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; sc
       {home.sections?.footer !== false && (
         <footer className="store-footer exact-footer">
           <div className="footer-brand">
-            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} style={{ width: activeSchool?.logo_width_px ? `${activeSchool.logo_width_px}px` : undefined, height: activeSchool?.logo_height_px ? `${activeSchool.logo_height_px}px` : undefined, maxHeight: 'none', objectFit: 'contain' }} />
+            <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} />
             <p>{home.footer.tagline}</p>
           </div>
           <div className="footer-nav">
