@@ -157,8 +157,8 @@ export function GlobalFooter({ portal = 'customer' }: { portal?: 'customer' | 'a
           <p>School uniforms, made simple.</p>
         </div>
         <div className="global-footer-meta">
-          <span>© 2026 Artisan. All rights reserved.</span>
-          <span>Developed by Dexorzo Creations.</span>
+          <span>© {new Date().getFullYear()} Artisan Apparels. All rights reserved.</span>
+          <span>Developed by Aventro Technologies.</span>
           <span>School-specific shopping • Secure access</span>
         </div>
       </div>
