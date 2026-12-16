@@ -15000,3 +15000,56 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     max-height: 240px !important;
   }
 }
+
+
+/* Customer portal desktop header: keep Profile and Logout controls in one row. */
+.global-header-customer .global-header-inner {
+  min-height: 104px !important;
+  height: auto !important;
+  padding: 12px 28px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+}
+.global-header-customer .global-brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.global-header-customer .global-brand .customer-header-account-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  position: static !important;
+  margin: 0 !important;
+}
+.global-header-customer .global-brand .customer-header-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+@media (max-width: 760px) {
+  .global-header-customer .global-header-inner {
+    min-height: 68px !important;
+    padding: 8px 10px !important;
+  }
+  .global-header-customer .global-brand .customer-header-account-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+  .global-header-customer .global-brand .customer-header-icon {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+}
