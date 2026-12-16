@@ -495,12 +495,6 @@ function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; sc
               <a onClick={() => go('privacy')}>Privacy Policy</a>
             </div>
           </div>
-          <div className="footer-bottom">
-            <span>
-              © {new Date().getFullYear()} Artisan Apparels. All rights reserved. • Developed by Aventro Technologies.
-            </span>
-            <span>{home.footer.secondary}</span>
-          </div>
         </footer>
       )}
     </main>
@@ -677,10 +671,6 @@ function PublicPage({
             <a onClick={() => onNavigate('terms')}>Terms & Conditions</a>
             <a onClick={() => onNavigate('privacy')}>Privacy Policy</a>
           </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Artisan Apparels. All rights reserved. • Developed by Aventro Technologies.</span>
-          <span>School-specific shopping • Secure access</span>
         </div>
       </footer>
     </main>
