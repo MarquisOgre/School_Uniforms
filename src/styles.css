@@ -14637,3 +14637,14 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     object-fit: cover;
   }
 }
+
+
+/* Category card title wrapping: keep Boys/Girls labels on two balanced lines. */
+.exact-category:nth-child(1) strong,
+.exact-category:nth-child(2) strong {
+  width: 122px;
+  max-width: 122px;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.08;
+}
