@@ -15185,3 +15185,20 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     font-size: 12px !important;
   }
 }
+
+
+/* Reserve room for the shared footer while allowing long pages to grow naturally. */
+.portal,
+.admin-shell,
+.admin-login-page,
+.landing {
+  min-height: calc(100vh - 72px) !important;
+}
+@media (max-width: 760px) {
+  .portal,
+  .admin-shell,
+  .admin-login-page,
+  .landing {
+    min-height: calc(100vh - 68px) !important;
+  }
+}
