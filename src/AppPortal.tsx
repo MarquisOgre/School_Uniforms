@@ -311,9 +311,6 @@ function CustomerPortal({
                 </button>
               ))}
             </nav>
-            <button className="sidebar-logout" onClick={onLogout}>
-              <LogOut size={17} /> Logout
-            </button>
           </aside>
           <main className="portal-main">
             <ProductDetail
@@ -384,9 +381,6 @@ function CustomerPortal({
               </button>
             ))}
           </nav>
-          <button className="sidebar-logout" onClick={onLogout}>
-            <LogOut size={17} /> Logout
-          </button>
         </aside>
         <main className="portal-main">
           <div className="portal-header">
