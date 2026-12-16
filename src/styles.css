@@ -15053,3 +15053,52 @@ input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
     min-height: 34px !important;
   }
 }
+
+
+/* Customer portal actions live together on the far right of the header. */
+.global-header-customer .global-header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.global-header-customer .global-header-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+}
+.global-header-customer .global-header-actions .customer-header-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.08) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+}
+.global-header-customer .global-header-actions .customer-header-icon:hover {
+  background: rgba(255,255,255,.16) !important;
+}
+.global-header-customer .sidebar-logout {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .global-header-customer .global-header-actions {
+    gap: 5px !important;
+  }
+  .global-header-customer .global-header-actions .customer-header-icon {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+}
