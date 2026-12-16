@@ -15308,3 +15308,52 @@ body {
     font-size: 13px !important;
   }
 }
+
+
+/* Parent / student login modal sizing: restore comfortable desktop proportions. */
+.login-overlay .login-card.login-card-large {
+  width: min(620px, calc(100vw - 48px)) !important;
+  max-width: 620px !important;
+  padding: 36px !important;
+  box-sizing: border-box !important;
+  max-height: calc(100dvh - 40px) !important;
+  overflow-y: auto !important;
+}
+.login-card-large .login-fields-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 16px !important;
+  row-gap: 4px !important;
+}
+
+/* Tablet: use most of the available width without becoming edge-to-edge. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .login-overlay .login-card.login-card-large {
+    width: min(90vw, 620px) !important;
+    max-width: 620px !important;
+    padding: 32px !important;
+  }
+}
+
+/* Mobile: preserve a compact, scrollable layout with stacked credentials. */
+@media (max-width: 640px) {
+  .login-overlay {
+    padding: 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    display: block !important;
+  }
+  .login-overlay .login-card.login-card-large {
+    width: calc(100vw - 24px) !important;
+    max-width: 520px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 24px 20px !important;
+    margin: 0 auto !important;
+  }
+  .login-card-large .login-fields-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+  }
+}
