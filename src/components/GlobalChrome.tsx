@@ -81,8 +81,21 @@ export function GlobalHeader({
       <div className="global-header-inner">
         <div className="global-brand">
           <img src={logo} alt={localStorage.getItem("school_uniform_selected_school_name") || "Selected school"} style={{ width: `${logoSize.width}px`, height: `${logoSize.height}px`, maxHeight: 'none', objectFit: 'contain' }} />
+          {portal === 'admin' && (
+            <div>
+              <strong>{title}</strong>
+              {subtitle && <span>{subtitle}</span>}
+            </div>
+          )}
+        </div>
+        <div className="global-header-actions">
+          {onCart && (
+            <button className="global-button global-button-light" onClick={onCart}>
+              <ShoppingCart size={16} /> Cart{cartCount > 0 && <b>{cartCount}</b>}
+            </button>
+          )}
           {portal === 'customer' && (
-            <div className="customer-header-account-actions">
+            <>
               <button
                 type="button"
                 className="customer-header-icon"
@@ -103,20 +116,7 @@ export function GlobalHeader({
               >
                 <LogOut size={18} />
               </button>
-            </div>
-          )}
-          {portal === 'admin' && (
-            <div>
-              <strong>{title}</strong>
-              {subtitle && <span>{subtitle}</span>}
-            </div>
-          )}
-        </div>
-        <div className="global-header-actions">
-          {onCart && (
-            <button className="global-button global-button-light" onClick={onCart}>
-              <ShoppingCart size={16} /> Cart{cartCount > 0 && <b>{cartCount}</b>}
-            </button>
+            </>
           )}
           {portal === 'admin' && onBack && (
             <button className="global-button" onClick={onBack}>
