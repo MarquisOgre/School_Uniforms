@@ -474,7 +474,6 @@ function Landing({ onLogin, schools, selectedSchool }: { onLogin: () => void; sc
         <footer className="store-footer exact-footer">
           <div className="footer-brand">
             <img className="brand-logo" src={schoolLogo} alt={activeSchool?.name || "School"} />
-            <p>{home.footer.tagline}</p>
           </div>
           <div className="footer-nav">
             <div>
@@ -652,7 +651,6 @@ function PublicPage({
           <button className="brand-button" onClick={() => onNavigate('home')}>
             <img className="brand-logo" src={logoUrl} alt="Selected school" />
           </button>
-          <p>School uniforms, made simple.</p>
         </div>
         <div className="footer-nav">
           <div>
